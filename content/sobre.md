@@ -4,6 +4,6 @@ Caetano Lagrasta Neto é desembargador aposentado do Tribunal de Justiça de Sã
 
 Na literatura, publicou poemas, contos e romance. Ocupa a Cadeira Graciliano Ramos, da Academia de Letras das Arcadas, e trabalhou como corroteirista, ator, autor de comentário musical em longa e curtas-metragens, além do ensaio fotográfico Desmedida Segurança, sobre Casas de Custódia e Medida de Segurança.
 
-É editor da coleção Ensaio.
+É editor da coleção [Ensaio Geral](https://colecaoensaiogeral.com.br/).
 
 Contato: [lagrastanet@uol.com.br](mailto:lagrastanet@uol.com.br)
