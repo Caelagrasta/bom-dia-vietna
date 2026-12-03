@@ -43,7 +43,8 @@ def test_item_carries_the_whole_note_and_the_work_link(site):
     _, out = site
     body = items_of(out)[1].findtext(CONTENT)
     assert "<em>nem tudo era italiano</em>" in body and "Fim da nota um." in body
-    assert body.index("Fim da nota um.") < body.index("Caetano Lagrasta") < body.index("OBRA LIDA")
+    assert body.index("Fim da nota um.") < body.index("OBRA LIDA")
+    assert "Caetano Lagrasta" not in body.replace("Caetano Lagrasta Neto", "")
     assert 'href="https://exemplo.test/livro"' in body and "comprar o livro" in body
     assert "OBRA LIDA" not in items_of(out)[0].findtext(CONTENT)
 

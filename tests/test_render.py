@@ -145,7 +145,8 @@ def test_note_page_structure(site):
     _, out = site
     html = read(out / NOTE_1)
     order = [html.index("1/XII/2026"), html.index("Nem tudo era italiano</h1>"),
-             html.index("Fim da nota um."), html.index("Caetano Lagrasta</p>"), html.index("OBRA LIDA")]
+             html.index("Fim da nota um."), html.index("OBRA LIDA")]
+    assert "Caetano Lagrasta</p>" not in html and 'class="signature"' not in html   # the header already names the author
     assert order == sorted(order)
     assert "<em>nem tudo era italiano</em>" in html
     assert "comprar o livro" in html and 'href="https://exemplo.test/livro"' in html

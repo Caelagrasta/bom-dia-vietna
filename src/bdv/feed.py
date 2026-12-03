@@ -17,7 +17,7 @@ SAO_PAULO = timezone(timedelta(hours=-3))
 
 
 def _item_html(view: dict, cfg: SiteConfig) -> str:
-    parts = [str(view["body"]), f"<p>{escape(cfg.signature)}</p>"]
+    parts = [str(view["body"])]
     for work in view["works"]:
         line = f"OBRA LIDA: {work['reference']}"
         if work["url"]:
