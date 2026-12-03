@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdv"
+version = "0.1.0"
+description = "Static site generator and publishing tools for the notebook site Bom dia, Vietnã"
+requires-python = ">=3.10"
+dependencies = [
+    "jinja2",
+    "markdown",
+    "pyyaml",
+    "pillow",
+    "python-docx",
+    "tomli; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
