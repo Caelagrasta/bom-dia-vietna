@@ -94,7 +94,10 @@ def build_site(root: Path, out_dir: Path) -> None:
             og_card(note, cfg, root / "static" / "fonts").save(f, "PNG", optimize=True)
         for work in note.works:
             if work.cover:
-                shutil.copyfile(work.cover, out_dir / note.url_path.strip("/") / work.cover.name)
+                target = out_dir / note.url_path.strip("/") / work.cover.name
+                if not target.exists():           # two works of one note may share a cover
+                    with open(target, "xb") as f:
+                        f.write(work.cover.read_bytes())
 
     latest = views[-1] if views else None
     earlier = views[-2::-1][:cfg.home_previous_count]
