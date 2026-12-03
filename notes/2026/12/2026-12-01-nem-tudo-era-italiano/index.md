@@ -10,7 +10,7 @@ works:
   url: https://loja.annablume.com.br/nem-tudo-era-italiano-sao-paulo-e-porbreza-1890-1915
   cover: capa.jpg
 ---
-Lendo o livro *nem tudo era italiano: são paulo e pobreza (1890-1915)*, de Carlos José Ferreira dos Santos (Casé Angatu), pode-se perceber trágica coincidência entre a gestão de Washington Luís Pereira de Souza, como Secretário da Justiça e Segurança, posteriormente prefeito e, por fim, presidente da República, e o presente. Infelicidade que se estende, à evidência, à atualidade de São Paulo, cidade, no tratamento dos pobres e das classes que o neoliberalismo torna invisíveis ou simplesmente elimina, graças ainda à elite tecnológica das big techs e à sua "mais grande" expressão: a inteligência artificial.
+Lendo o livro *nem tudo era italiano: são paulo e pobreza (1890-1915)*, de Carlos José Ferreira dos Santos (Casé Angatu), pode-se perceber trágica coincidência entre a gestão de Washington Luís Pereira de Souza, como Secretário da Justiça e Segurança, posteriormente prefeito e, por fim, presidente da República, e o presente. Infelicidade que se estende, à evidência, à atualidade de São Paulo, cidade e estado, no tratamento dos pobres e das classes que o neoliberalismo torna invisíveis ou simplesmente elimina, graças ainda à elite tecnológica das big techs e à sua "mais grande" expressão: a inteligência artificial.
 
 Desde aqueles tempos, denuncia Angatu, do fim do século XVIII, início do XIX, foi sendo dilargada no século XX, até os dias de hoje, XXI, a perseguição, o apagamento e o desprezo ao pobre, ao negro, às mulheres, aos agredidos do gênero e, por que não? às crianças e aos idosos; a doentes e analfabetos, esquecidos, aqueles às portas do atendimento e estes barrados às portas das escolas...
 
