@@ -30,7 +30,7 @@ def one_note(tmp_path, **kwargs):
 def test_message(tmp_path, cfg):
     assert message(one_note(tmp_path), cfg) == (
         "Nem tudo era italiano\n"
-        "Nota de 1/XII/2026, de Caetano Lagrasta Neto\n"
+        "Nota de 1/XII/2026, de Caetano Lagrasta\n"
         "\n"
         "\"Lendo o livro nem tudo era italiano, percebe-se a coincidência.\"\n"
         "\n"
@@ -53,7 +53,7 @@ def test_message_marks_a_cut_opening(tmp_path, cfg):
 def test_instagram_caption(tmp_path, cfg):
     assert instagram_caption(one_note(tmp_path), cfg) == (
         "Nem tudo era italiano\n"
-        "Nota de 1/XII/2026, de Caetano Lagrasta Neto\n"
+        "Nota de 1/XII/2026, de Caetano Lagrasta\n"
         "\n"
         "Leia a nota inteira em bomdiavietna.blog.br (link na bio)."
     )

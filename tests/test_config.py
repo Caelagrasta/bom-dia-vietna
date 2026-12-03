@@ -11,7 +11,7 @@ def test_load_config(tmp_path):
     cfg = load_config(tmp_path)
     assert cfg.title == "Bom dia, Vietnã"
     assert cfg.tagline == "notas de Caetano Lagrasta"
-    assert cfg.author == "Caetano Lagrasta Neto"
+    assert cfg.author == "Caetano Lagrasta"
     assert cfg.signature == "Caetano Lagrasta"
     assert cfg.base_url == "https://bomdiavietna.blog.br"
     assert cfg.home_previous_count == 10

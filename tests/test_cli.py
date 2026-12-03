@@ -90,7 +90,7 @@ def test_pieces_writes_three_files_twice(project, capsys):
     with Image.open(first / "instagram.png") as image:
         assert image.size == (1080, 1350)
     message = (first / "mensagem.txt").read_text(encoding="utf-8")
-    assert message.startswith("Nem tudo era italiano\nNota de 1/XII/2026, de Caetano Lagrasta Neto\n")
+    assert message.startswith("Nem tudo era italiano\nNota de 1/XII/2026, de Caetano Lagrasta\n")
     assert message.endswith("https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/\n")
     assert "link na bio" in (first / "legenda-instagram.txt").read_text(encoding="utf-8")
 
