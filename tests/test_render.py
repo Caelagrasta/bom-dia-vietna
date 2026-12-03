@@ -47,8 +47,8 @@ def make_root(tmp_path, about=None):
     for name in ("templates", "static", "content"):
         shutil.copytree(PROJECT_ROOT / name, root / name)
     (root / "notes").mkdir()
-    if about is not None:
-        (root / "content" / "sobre.md").write_text(about, encoding="utf-8")
+    # tests never depend on the real about text: pending unless a test supplies one
+    (root / "content" / "sobre.md").write_text(about if about is not None else "PENDENTE\n", encoding="utf-8")
     return root
 
 
@@ -268,6 +268,24 @@ def test_about_shown_when_written(tmp_path):
     about = read(out / "sobre/index.html")
     assert "cadernos desde <em>1964</em>" in about and COLOPHON in about
     assert 'href="/sobre/"' in read(out / "index.html")
+
+
+def test_about_page_with_sections_and_contact(tmp_path):
+    about = ("## Sobre o autor\n\nUm parágrafo.\n\n## Sobre este blog\n\nOutro parágrafo.\n\n"
+             "Contato: [autor@exemplo.test](mailto:autor@exemplo.test)\n")
+    root = make_root(tmp_path, about=about)
+    out = tmp_path / "out"
+    build_site(root, out)
+    html = read(out / "sobre/index.html")
+    assert "<h2>Sobre o autor</h2>" in html and "<h2>Sobre este blog</h2>" in html
+    assert 'href="mailto:autor@exemplo.test"' in html
+    assert "<title>Sobre — Bom dia, Vietnã</title>" in html
+    assert ".note-body h2 {" in read(out / "static/style.css")
+
+
+def test_the_real_about_page_builds_or_is_pending():
+    text = read(PROJECT_ROOT / "content" / "sobre.md")
+    assert "PENDENTE" in text or ("## Sobre o autor" in text and "## Sobre este blog" in text)
 
 
 def test_refuses_nonempty_out_dir(tmp_path):

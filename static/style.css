@@ -105,6 +105,18 @@ a {
   -webkit-hyphens: auto;
   hyphens: auto;
 }
+.note-body h2 {
+  margin: 2rem 0 .9rem;
+  font-family: var(--head);
+  font-size: 1.15rem;
+  font-weight: normal;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.note-body h2:first-child {
+  margin-top: .4rem;
+}
 .signature {
   margin: 1.4rem 0 0;
 }
