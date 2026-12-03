@@ -9,6 +9,7 @@ from pathlib import Path
 
 import docx
 import yaml
+from docx.oxml.ns import qn
 from docx.text.run import Run
 
 from bdv.notes import SLUG_PATTERN, WORK_KINDS, NoteError, load_notes, normalize_space, to_plain_text
@@ -63,8 +64,25 @@ def _paragraph_to_markdown(paragraph) -> str:
 
 def docx_to_markdown(path: Path) -> str:
     """One block per paragraph, blank line between them; italics become *...*; no other character changes."""
-    blocks = [_paragraph_to_markdown(p) for p in docx.Document(str(path)).paragraphs]
+    document = docx.Document(str(path))
+    _refuse_unreachable_text(document)
+    blocks = [_paragraph_to_markdown(p) for p in document.paragraphs]
     return "\n\n".join(block for block in blocks if block)
+
+
+def _refuse_unreachable_text(document) -> None:
+    """Tracked insertions, tables, text boxes and the like hold words this conversion would drop in silence."""
+    body = document.element.body
+    if next(body.iter(qn("w:footnoteReference"), qn("w:endnoteReference")), None) is not None:
+        raise NoteError("o documento tem nota de rodapé, que a conversão não lê: "
+                        "passe o texto da nota para o corpo e salve de novo")
+    reached = {t for p in document.paragraphs for item in p.iter_inner_content()      # the elements stay alive
+               for run in ([item] if isinstance(item, Run) else item.runs) for t in run._r.iter(qn("w:t"))}
+    lost = [t.text for t in body.iter(qn("w:t")) if t not in reached and (t.text or "").strip()]
+    if lost:
+        sample = " | ".join(text.strip() for text in lost[:3])
+        raise NoteError("o documento tem texto que a conversão não alcança (alteração controlada, tabela ou caixa "
+                        f"de texto): «{sample}». No Word, aceite as alterações, tire o texto da tabela e salve de novo")
 
 
 def _around(text: str, start: int, end: int) -> str:

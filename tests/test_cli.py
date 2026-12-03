@@ -81,7 +81,7 @@ def test_doubts_of_a_docx_and_of_a_note(project, tmp_path, capsys):
     assert "nenhuma dúvida" in capsys.readouterr().out      # the YAML header is not part of the text
 
 
-def test_pieces_writes_three_files_twice(project, capsys):
+def test_pieces_writes_its_files_twice(project, capsys):
     name = "2026-12-01-nem-tudo-era-italiano"
     assert main(["pieces", name], root=project) == 0
     first = Path(capsys.readouterr().out.strip().splitlines()[0])
@@ -126,3 +126,14 @@ def test_messages_agree_in_number(tmp_path, capsys):
     text.write_text("Um texto (aberto.", encoding="utf-8")
     assert main(["doubts", str(text)], root=root) == 0
     assert "1 dúvida a conferir" in capsys.readouterr().out
+
+
+def test_pieces_still_delivers_the_main_files_when_the_excerpt_image_does_not_fit(project, capsys):
+    from conftest import make_note
+    body = ("palavra " * 400).strip()
+    make_note(project / "notes", date="2026-12-05", slug="longa", title="Longa", body=body, excerpt=body)
+    assert main(["pieces", "2026-12-05-longa"], root=project) == 0
+    printed = capsys.readouterr().out
+    folder = project / "divulgacao" / "2026-12-05-longa"
+    assert sorted(p.name for p in folder.iterdir()) == ["imagem.png", "legenda-instagram.txt", "mensagem.txt"]
+    assert "imagem-com-trecho.png não foi gerada" in printed and "trecho longo demais" in printed

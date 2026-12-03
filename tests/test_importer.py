@@ -168,3 +168,30 @@ def test_create_note_refuses_two_covers_with_the_same_name(tmp_path):
     with pytest.raises(NoteError, match="capa.jpg"):
         new_note(tmp_path, cover_files=[tmp_path / "a" / "capa.jpg", tmp_path / "b" / "capa.jpg"])
     assert not (tmp_path / "notes").exists()
+
+
+def test_docx_with_tracked_insertion_is_refused_instead_of_losing_words(tmp_path):
+    from docx.oxml import OxmlElement
+    document = docx.Document()
+    paragraph = document.add_paragraph()
+    paragraph.add_run("Texto antes ")
+    inserted, run, text = OxmlElement("w:ins"), OxmlElement("w:r"), OxmlElement("w:t")
+    text.text = "palavra inserida "
+    run.append(text)
+    inserted.append(run)
+    paragraph._p.append(inserted)
+    paragraph.add_run("texto depois.")
+    path = tmp_path / "controle.docx"
+    document.save(str(path))
+    with pytest.raises(NoteError, match="palavra inserida"):
+        docx_to_markdown(path)
+
+
+def test_docx_with_text_in_a_table_is_refused(tmp_path):
+    document = docx.Document()
+    document.add_paragraph("Um parágrafo.")
+    document.add_table(rows=1, cols=1).cell(0, 0).text = "texto em tabela"
+    path = tmp_path / "tabela.docx"
+    document.save(str(path))
+    with pytest.raises(NoteError, match="texto em tabela"):
+        docx_to_markdown(path)

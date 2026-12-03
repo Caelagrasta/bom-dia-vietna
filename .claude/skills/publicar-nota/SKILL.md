@@ -32,7 +32,7 @@ body = docx_to_markdown(path)
 
 Texto colado: um parágrafo por bloco, separados por linha em branco; aplique `escape_markdown` a cada parágrafo.
 
-A linha de data no topo (`2/XII`) e a linha de assinatura no fim (`Caetano Lagrasta, 1º de dezembro de 2026`) **não fazem parte do corpo**: o site desenha a data e a assinatura. Mostre à operadora exatamente quais linhas você separou e peça confirmação. Todo o resto fica como foi digitado.
+A linha de data no topo (`2/XII`) e a linha de assinatura no fim (`Caetano Lagrasta, 1º de dezembro de 2026`) **não fazem parte do corpo**: o site desenha a data, e o cabeçalho já traz o nome do autor. Mostre à operadora exatamente quais linhas você separou e peça confirmação. Todo o resto fica como foi digitado.
 
 Guarde o corpo num arquivo de trabalho **fora do repositório** (pasta temporária nova). Os trechos de Python deste roteiro também vão para um arquivo `.py` nessa pasta de trabalho, rodado com `.venv\Scripts\python arquivo.py` a partir da pasta do projeto; não os cole direto na linha de comando.
 
@@ -116,7 +116,7 @@ Depois que o site no ar mostrar a nota:
 python -m bdv pieces AAAA-MM-DD-slug
 ```
 
-Mostre o caminho da pasta, o texto da mensagem (WhatsApp e LinkedIn) e o da legenda (Instagram). A divulgação é a operadora quem faz.
+Mostre o caminho da pasta, o texto da mensagem (WhatsApp e LinkedIn) e o da legenda (Instagram). A imagem para divulgar é `imagem.png` (símbolo e nome do blog); `imagem-com-trecho.png` é opcional e pode não ser gerada se o trecho for longo. O `.docx` precisa estar com as alterações controladas aceitas e sem texto em tabela, ou a conversão recusa. A divulgação é a operadora quem faz.
 
 ### 12. Relatório final
 

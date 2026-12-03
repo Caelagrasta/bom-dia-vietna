@@ -16,7 +16,20 @@ from bdv.dates import month_heading, notebook_date
 from bdv.notes import Note, load_notes, to_plain_text
 
 ABOUT_PENDING_MARK = "PENDENTE"
-SENTENCE_END = re.compile(r"^(.*?[.?!])\s+(?=[A-ZÀ-Ý\"“‘'¿¡(\[])", re.S)
+SENTENCE_END = re.compile(r"[.?!](?=\s+[A-ZÀ-Ý\"“‘'¿¡(\[])")
+# a full stop after one of these, or after a single letter, does not end a sentence
+ABBREVIATIONS = {"prof", "profa", "dr", "dra", "sr", "sra", "srta", "des", "min", "exmo", "exma", "d", "sto", "sta",
+                 "art", "arts", "inc", "cf", "p", "pp", "n", "vol", "ed", "cap", "av", "gen", "cel", "cia", "ltda"}
+
+
+def first_sentence(text: str) -> str:
+    for match in SENTENCE_END.finditer(text):
+        if match.group() == ".":
+            word = re.search(r"(\w+)$", text[:match.start()])
+            if word and (len(word.group(1)) == 1 or word.group(1).casefold() in ABBREVIATIONS):
+                continue
+        return text[:match.end()]
+    return text
 
 
 class BuildError(Exception):
@@ -27,8 +40,7 @@ def opening(note: Note, limit: int = 300) -> str:
     """The literal opening of the note: its first sentence, cut with ' [...]' if much longer than limit."""
     paragraphs = [block for block in re.split(r"\n\s*\n", note.body_md) if block.strip()]
     first = to_plain_text(paragraphs[0]) if paragraphs else ""
-    match = SENTENCE_END.match(first)
-    sentence = match.group(1) if match else first
+    sentence = first_sentence(first)
     if len(sentence) <= limit + limit // 5:        # a sentence that ends just past the limit stays whole
         return sentence
     head = sentence[:limit]

@@ -53,16 +53,23 @@ def _pieces(root: Path, args) -> None:
     if args.note not in notes:
         raise NoteError(f"no note folder named {args.note}; existing: {', '.join(sorted(notes)) or 'none'}")
     note, cfg = notes[args.note], load_config(root)
-    card = instagram_card(note, cfg, root / "static" / "fonts")      # may refuse; nothing is created before it
+    try:
+        card = instagram_card(note, cfg, root / "static" / "fonts")   # the optional piece: it may not fit
+        refusal = None
+    except CardError as error:
+        card, refusal = None, error
     out = fresh_dir(root / "divulgacao" / args.note)
     with open(out / "imagem.png", "xb") as f:
         site_card(cfg, root / "static" / "fonts", (1080, 1080)).save(f, "PNG", optimize=True)
-    with open(out / "imagem-com-trecho.png", "xb") as f:
-        card.save(f, "PNG", optimize=True)
+    if card is not None:
+        with open(out / "imagem-com-trecho.png", "xb") as f:
+            card.save(f, "PNG", optimize=True)
     for name, text in (("mensagem.txt", message(note, cfg)), ("legenda-instagram.txt", instagram_caption(note, cfg))):
         with open(out / name, "x", encoding="utf-8", newline="\n") as f:
             f.write(text + "\n")
     print(out)
+    if refusal is not None:
+        print(f"aviso: imagem-com-trecho.png não foi gerada ({refusal}); as outras peças estão completas")
 
 
 def main(argv=None, root: Path | None = None) -> int:

@@ -1,4 +1,4 @@
-<!-- Rascunho ainda não publicado: aguarda a leitura do autor. Para publicar, colar em sobre.md antes da linha de contato. -->
+<!-- Rascunho ainda não publicado: aguarda a leitura do autor. Para publicar, colar o texto em sobre-este-blog.md, abaixo do título. -->
 
 ## Sobre este blog
 

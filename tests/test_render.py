@@ -436,3 +436,15 @@ def test_share_image_address_changes_when_the_drawing_changes(tmp_path):
         addresses.append(re.search(r'og\.png\?v=([0-9a-f]{8})"', read(out / NOTE_2)).group(1))
         assert (out / "2026/12/02/a-social-democracia/og.png").is_file()
     assert addresses[0] == addresses[1] != addresses[2]
+
+
+@pytest.mark.parametrize("body, expected", [
+    ("Lendo o livro do Prof. Carlos José, percebe-se algo. Segunda frase.", "Lendo o livro do Prof. Carlos José, percebe-se algo."),
+    ("Li ontem J. K. Galbraith de novo. Outra frase.", "Li ontem J. K. Galbraith de novo."),
+    ("Em S. Paulo chove. E muito.", "Em S. Paulo chove."),
+    ("O art. 5º da C. F. diz isso. Depois, nada.", "O art. 5º da C. F. diz isso."),
+    ("Falou a Dra. Ana e o Sr. Pedro. Fim.", "Falou a Dra. Ana e o Sr. Pedro."),
+    ("Chegou tarde. Saiu cedo.", "Chegou tarde."),
+])
+def test_opening_does_not_stop_at_abbreviations_or_initials(tmp_path, body, expected):
+    assert opening(_note_with_body(tmp_path, body)) == expected
