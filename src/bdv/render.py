@@ -37,7 +37,7 @@ def _inline_markdown(text: str) -> Markup:
     return Markup(re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S))
 
 
-def _note_view(note: Note, cfg: SiteConfig) -> dict:
+def note_view(note: Note, cfg: SiteConfig) -> dict:
     return {
         "title": note.title,
         "date": notebook_date(note.date),
@@ -62,6 +62,8 @@ def _write(out_dir: Path, relative: str, html: str):
 
 
 def build_site(root: Path, out_dir: Path) -> None:
+    from bdv.feed import write_feed   # feed.py builds on note_view, so it is imported here
+
     root, out_dir = Path(root), Path(out_dir)
     if out_dir.exists() and any(out_dir.iterdir()):
         raise BuildError(f"output folder is not empty, refusing to write into it: {out_dir}")
@@ -79,7 +81,7 @@ def build_site(root: Path, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copytree(root / "static", out_dir / "static")
 
-    views = [_note_view(note, cfg) for note in notes]
+    views = [note_view(note, cfg) for note in notes]
 
     for i, (note, view) in enumerate(zip(notes, views)):
         html = env.get_template("note.html").render(
@@ -106,3 +108,5 @@ def build_site(root: Path, out_dir: Path) -> None:
     if has_about:
         _write(out_dir, "sobre/index.html", env.get_template("about.html").render(
             body=Markup(markdown.markdown(about_md)), page_url=cfg.base_url + "/sobre/"))
+
+    write_feed(notes, cfg, out_dir)
