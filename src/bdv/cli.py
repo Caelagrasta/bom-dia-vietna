@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from bdv.cards import CardError, instagram_card
+from bdv.cards import CardError, instagram_card, site_card
 from bdv.config import load_config
 from bdv.importer import docx_to_markdown, find_doubts
 from bdv.notes import NoteError, load_notes
@@ -55,7 +55,9 @@ def _pieces(root: Path, args) -> None:
     note, cfg = notes[args.note], load_config(root)
     card = instagram_card(note, cfg, root / "static" / "fonts")      # may refuse; nothing is created before it
     out = fresh_dir(root / "divulgacao" / args.note)
-    with open(out / "instagram.png", "xb") as f:
+    with open(out / "imagem.png", "xb") as f:
+        site_card(cfg, root / "static" / "fonts", (1080, 1080)).save(f, "PNG", optimize=True)
+    with open(out / "imagem-com-trecho.png", "xb") as f:
         card.save(f, "PNG", optimize=True)
     for name, text in (("mensagem.txt", message(note, cfg)), ("legenda-instagram.txt", instagram_caption(note, cfg))):
         with open(out / name, "x", encoding="utf-8", newline="\n") as f:

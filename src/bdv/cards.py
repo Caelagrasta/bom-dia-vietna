@@ -157,16 +157,21 @@ def instagram_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
     return image
 
 
-def og_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
-    """Link preview: only the symbol and the site name, centred, inside the middle square that chat apps keep."""
-    size = (1200, 630)
+def site_card(cfg: SiteConfig, fonts_dir: Path, size: tuple[int, int]) -> Image.Image:
+    """Only the symbol and the site name, centred: the image that goes with every note."""
     width, height = size
+    unit = min(width, height)                  # everything stays inside the middle square
     image = Image.new("RGB", size, PAPER)
     draw = ImageDraw.Draw(image)
-    symbol = symbol_image(Path(fonts_dir).parent / "symbol.svg", 340)
-    name, text_size, gap = cfg.title.upper(), 60, 56
+    symbol = symbol_image(Path(fonts_dir).parent / "symbol.svg", round(unit * 0.54))
+    text_size, gap = round(unit * 0.095), round(unit * 0.09)
     font = _font(fonts_dir, HEAD_FONT, text_size)
     top = (height - (symbol.height + gap + text_size)) // 2
     image.paste(symbol, ((width - symbol.width) // 2, top), symbol)
-    draw.text((width / 2, top + symbol.height + gap + text_size), name, font=font, fill=INK, anchor="ms")
+    draw.text((width / 2, top + symbol.height + gap + text_size), cfg.title.upper(), font=font, fill=INK, anchor="ms")
     return image
+
+
+def og_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
+    """Link preview (wide; chat apps crop it to the middle square)."""
+    return site_card(cfg, fonts_dir, (1200, 630))

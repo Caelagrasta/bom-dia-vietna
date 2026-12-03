@@ -86,8 +86,10 @@ def test_pieces_writes_three_files_twice(project, capsys):
     assert main(["pieces", name], root=project) == 0
     first = Path(capsys.readouterr().out.strip().splitlines()[0])
     assert first == project / "divulgacao" / name
-    assert sorted(p.name for p in first.iterdir()) == ["instagram.png", "legenda-instagram.txt", "mensagem.txt"]
-    with Image.open(first / "instagram.png") as image:
+    assert sorted(p.name for p in first.iterdir()) == ["imagem-com-trecho.png", "imagem.png", "legenda-instagram.txt", "mensagem.txt"]
+    with Image.open(first / "imagem.png") as image:
+        assert image.size == (1080, 1080)
+    with Image.open(first / "imagem-com-trecho.png") as image:
         assert image.size == (1080, 1350)
     message = (first / "mensagem.txt").read_text(encoding="utf-8")
     assert message.startswith("Nem tudo era italiano\nNota de 1/XII/2026, de Caetano Lagrasta\n")

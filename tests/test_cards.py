@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from PIL import Image, ImageFont
 
-from bdv.cards import CardError, instagram_card, marked_excerpt, og_card, symbol_image, wrap
+from bdv.cards import CardError, instagram_card, marked_excerpt, og_card, site_card, symbol_image, wrap
 from bdv.config import load_config
 from bdv.notes import load_notes
 from conftest import make_note
@@ -168,3 +168,15 @@ def test_instagram_card_carries_the_site_name_beside_the_symbol(tmp_path, cfg):
     card = instagram_card(one_note(tmp_path), cfg, FONTS)
     name_area = (96, 96, 540, 150)                 # top left, level with the top of the symbol
     assert count_near(card, INK, name_area, tolerance=10) > 400
+
+
+def test_site_card_has_only_the_symbol_and_the_site_name_centred(cfg):
+    card = site_card(cfg, FONTS, (1080, 1080)).convert("RGB")
+    assert card.size == (1080, 1080)
+    for edge in ((0, 0, 1080, 200), (0, 880, 1080, 1080), (0, 0, 110, 1080), (970, 0, 1080, 1080)):
+        assert [p for _, p in colors_of(card.crop(edge))] == [PAPER], edge
+    assert count_near(card, CAP_GREEN, (200, 200, 880, 560)) > 300
+    assert count_near(card, DATE_RED, tolerance=10) == 0
+    left = count_near(card, INK, (200, 0, 540, 1080), tolerance=10)
+    right = count_near(card, INK, (540, 0, 880, 1080), tolerance=10)
+    assert left > 300 and abs(left - right) < 0.35 * max(left, right)
