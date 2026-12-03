@@ -1,5 +1,6 @@
 """Builds the static site from the notes. Never deletes or overwrites: the output folder must be new or empty."""
 
+import hashlib
 import re
 import shutil
 from itertools import groupby
@@ -90,6 +91,12 @@ def build_site(root: Path, out_dir: Path) -> None:
     shutil.copytree(root / "static", out_dir / "static")
 
     views = [note_view(note, cfg) for note in notes]
+    # chat apps keep a preview image by its address, so the address carries a mark of the drawing
+    drawing = hashlib.sha1()
+    for part in (Path(__file__).with_name("cards.py").read_bytes(), (root / "static" / "symbol.svg").read_bytes(),
+                 cfg.title.encode("utf-8")):
+        drawing.update(part)
+    env.globals["card_version"] = drawing.hexdigest()[:8]
     env.globals["latest_note"] = views[-1] if views else None   # pages without a card of their own share its image
 
     for i, (note, view) in enumerate(zip(notes, views)):

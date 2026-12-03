@@ -159,7 +159,7 @@ def test_note_head(site):
     assert "<title>Nem tudo era italiano — Bom dia, Vietnã</title>" in read(out / NOTE_1)
     assert tags.meta("og:title") == "Nem tudo era italiano"
     assert tags.meta("og:url") == "https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/"
-    assert tags.meta("og:image") == "https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/og.png"
+    assert tags.meta("og:image").startswith("https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/og.png?v=")
     assert tags.meta("og:type") == "article"
     assert tags.meta("og:description") == "Lendo o livro nem tudo era italiano, percebe-se a coincidência."
     assert tags.meta("twitter:card") == "summary_large_image"
@@ -402,7 +402,7 @@ def test_header_phrase_opens_the_index_of_notes(site):
 
 def test_every_page_shares_with_an_image(site):
     _, out = site
-    latest = '<meta property="og:image" content="https://bomdiavietna.blog.br/2026/12/02/a-social-democracia/og.png">'
+    latest = '<meta property="og:image" content="https://bomdiavietna.blog.br/2026/12/02/a-social-democracia/og.png?v='
     for page in ("index.html", "notas/index.html"):
         html = read(out / page)
         assert latest in html and '<meta name="twitter:card" content="summary_large_image">' in html
@@ -417,3 +417,22 @@ def test_site_without_notes_has_no_share_image(tmp_path):
     out = tmp_path / "out"
     build_site(root, out)
     assert 'property="og:image"' not in read(out / "index.html")
+
+
+def test_share_image_address_changes_when_the_drawing_changes(tmp_path):
+    """Chat apps keep an image by its address: a new drawing needs a new address, the same drawing keeps it."""
+    import re
+    addresses = []
+    for name, title in (("a", None), ("b", None), ("c", "Outro nome")):
+        (tmp_path / name).mkdir()
+        root = make_root(tmp_path / name)
+        three_notes(root)
+        if title:
+            toml = root / "site.toml"
+            toml.write_text(toml.read_text(encoding="utf-8").replace('title = "Bom dia, Vietnã"', f'title = "{title}"'),
+                            encoding="utf-8")
+        out = tmp_path / name / "out"
+        build_site(root, out)
+        addresses.append(re.search(r'og\.png\?v=([0-9a-f]{8})"', read(out / NOTE_2)).group(1))
+        assert (out / "2026/12/02/a-social-democracia/og.png").is_file()
+    assert addresses[0] == addresses[1] != addresses[2]
