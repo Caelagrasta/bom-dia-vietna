@@ -10,7 +10,7 @@ def test_load_config(tmp_path):
     shutil.copy(PROJECT_ROOT / "site.toml", tmp_path / "site.toml")
     cfg = load_config(tmp_path)
     assert cfg.title == "Bom dia, Vietnã"
-    assert cfg.tagline == "notas de Caetano Lagrasta Neto"
+    assert cfg.tagline == "notas de Caetano Lagrasta"
     assert cfg.author == "Caetano Lagrasta Neto"
     assert cfg.signature == "Caetano Lagrasta"
     assert cfg.base_url == "https://bomdiavietna.blog.br"
@@ -20,7 +20,7 @@ def test_load_config(tmp_path):
 def test_colophon_states_who_did_what(tmp_path):
     shutil.copy(PROJECT_ROOT / "site.toml", tmp_path / "site.toml")
     assert load_config(tmp_path).colophon == (
-        "Notas pensadas e escritas à mão por Caetano Lagrasta Neto. "
+        "Notas pensadas e escritas à mão por Caetano Lagrasta. "
         "Estrutura do site: Claude (Anthropic)."
     )
 

@@ -9,7 +9,7 @@ from bdv.render import BuildError, build_site, opening
 from conftest import make_note
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-COLOPHON = "Notas pensadas e escritas à mão por Caetano Lagrasta Neto. Estrutura do site: Claude (Anthropic)."
+COLOPHON = "Notas pensadas e escritas à mão por Caetano Lagrasta. Estrutura do site: Claude (Anthropic)."
 NOTE_1 = "2026/12/01/nem-tudo-era-italiano/index.html"
 NOTE_2 = "2026/12/02/a-social-democracia/index.html"
 NOTE_0 = "2026/11/30/nota-antiga/index.html"
@@ -81,7 +81,7 @@ def site(tmp_path):
 def test_home_shows_latest_note_whole(site):
     _, out = site
     html = read(out / "index.html")
-    assert "BOM DIA, VIETNÃ" in html and "notas de Caetano Lagrasta Neto" in html
+    assert "BOM DIA, VIETNÃ" in html and "notas de Caetano Lagrasta" in html
     assert "2/XII/2026" in html and "A social-democracia" in html
     assert "Última frase da nota dois." in html
     assert "Notas anteriores" in html and 'href="/notas/"' in html
@@ -395,6 +395,6 @@ def test_blog_page_hidden_while_pending(tmp_path):
 def test_header_phrase_opens_the_index_of_notes(site):
     _, out = site
     for page in ("index.html", "2026/12/01/nem-tudo-era-italiano/index.html"):
-        assert '<a class="mast-tagline" href="/notas/">notas de Caetano Lagrasta Neto</a>' in read(out / page)
+        assert '<a class="mast-tagline" href="/notas/">notas de Caetano Lagrasta</a>' in read(out / page)
     index = read(out / "notas/index.html")
     assert ">Nem tudo era italiano</a>" in index

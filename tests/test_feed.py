@@ -22,7 +22,7 @@ def test_feed_is_valid_xml_with_latest_first(site):
     assert root.tag == "rss" and root.get("version") == "2.0"
     assert root.findtext("./channel/title") == "Bom dia, Vietnã"
     assert root.findtext("./channel/link") == "https://bomdiavietna.blog.br/"
-    assert root.findtext("./channel/description") == "notas de Caetano Lagrasta Neto"
+    assert root.findtext("./channel/description") == "notas de Caetano Lagrasta"
     assert root.findtext("./channel/language") == "pt-BR"
     links = [item.findtext("link") for item in root.findall("./channel/item")]
     assert links == ["https://bomdiavietna.blog.br/2026/12/02/a-social-democracia/",
