@@ -1,0 +1,147 @@
+from pathlib import Path
+
+import pytest
+from PIL import Image, ImageFont
+
+from bdv.cards import CardError, instagram_card, marked_excerpt, og_card, symbol_image, wrap
+from bdv.config import load_config
+from bdv.notes import load_notes
+from conftest import make_note
+from test_render import site  # noqa: F401  (fixture)
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+FONTS = PROJECT_ROOT / "static" / "fonts"
+PAPER, INK, DATE_RED = (0xEF, 0xEE, 0xE9), (0x22, 0x22, 0x22), (0x8A, 0x2B, 0x22)
+CAP_GREEN, FLAG_RED = (0x2F, 0x4A, 0x32), (0xD4, 0x2A, 0x1F)
+BODY = ("Lendo o livro, percebe-se a coincidência. Os negros vão percebendo que a formação também "
+        "não é garantia de emprego e sobrevivência, assim como o voto não é poder, mas sempre será "
+        "melhor do que nada. Fim da nota.")
+EXCERPT = ("a formação também não é garantia de emprego e sobrevivência, assim como o voto não é "
+           "poder, mas sempre será melhor do que nada.")
+
+
+@pytest.fixture
+def cfg():
+    return load_config(PROJECT_ROOT)
+
+
+def one_note(tmp_path, **kwargs):
+    notes = tmp_path / "n"
+    notes.mkdir(parents=True)
+    kwargs.setdefault("body", BODY)
+    kwargs.setdefault("excerpt", EXCERPT)
+    make_note(notes, **kwargs)
+    return load_notes(notes)[0]
+
+
+def colors_of(image):
+    return image.getcolors(maxcolors=image.width * image.height)
+
+
+def count_near(image, color, box=None, tolerance=40):
+    image = image.convert("RGB")
+    if box:
+        image = image.crop(box)
+    return sum(n for n, p in colors_of(image) if all(abs(a - b) <= tolerance for a, b in zip(p, color)))
+
+
+def test_sizes(tmp_path, cfg):
+    note = one_note(tmp_path)
+    assert instagram_card(note, cfg, FONTS).size == (1080, 1350)
+    assert og_card(note, cfg, FONTS).size == (1200, 630)
+
+
+def test_background_and_inks(tmp_path, cfg):
+    card = instagram_card(one_note(tmp_path), cfg, FONTS)
+    assert card.convert("RGB").getpixel((5, 5)) == PAPER
+    assert count_near(card, INK, tolerance=10) > 2000        # text and rule
+    assert count_near(card, DATE_RED, tolerance=10) > 100    # the date
+
+
+def test_margins_stay_empty(tmp_path, cfg):
+    for card in (instagram_card(one_note(tmp_path), cfg, FONTS), og_card(one_note(tmp_path / "b"), cfg, FONTS)):
+        w, h = card.size
+        rgb = card.convert("RGB")
+        for box in ((0, 0, w, 90), (0, h - 90, w, h), (0, 0, 90, h), (w - 90, 0, w, h)):
+            assert [p for _, p in colors_of(rgb.crop(box))] == [PAPER], box
+
+
+def test_symbol_is_drawn_on_both_cards(tmp_path, cfg):
+    note = one_note(tmp_path)
+    for card in (instagram_card(note, cfg, FONTS), og_card(note, cfg, FONTS)):
+        w, _ = card.size
+        corner = (w // 2, 90, w - 90, 320)
+        assert count_near(card, CAP_GREEN, corner) > 150
+        assert count_near(card, FLAG_RED, corner) > 30
+
+
+def test_symbol_image_comes_from_the_approved_drawing():
+    symbol = symbol_image(PROJECT_ROOT / "static" / "symbol.svg", 600)
+    assert symbol.mode == "RGBA" and symbol.width == 600
+    assert 2.0 < symbol.width / symbol.height < 2.6           # the cap is about twice as wide as tall
+    assert symbol.getpixel((0, 0))[3] == 0                    # transparent, no background
+    opaque = [(n, p[:3]) for n, p in colors_of(symbol) if p[3] > 200]
+    assert sum(n for n, p in opaque if p == CAP_GREEN) > 500
+    assert sum(n for n, p in opaque if p == FLAG_RED) > 100
+
+
+def test_wrap_never_exceeds_width_nor_drops_words():
+    font = ImageFont.truetype(str(FONTS / "CourierPrime-Regular.ttf"), 44)
+    text = "  Os negros,   mestiços, mulatos vão se arrimando com esperança à educação, às universidades. " * 3
+    lines = wrap(text, font, 800)
+    assert " ".join(lines) == " ".join(text.split())
+    assert all(font.getlength(line) <= 800 for line in lines)
+    assert len(lines) > 3
+
+
+def test_wrap_keeps_a_word_wider_than_the_line_whole():
+    font = ImageFont.truetype(str(FONTS / "CourierPrime-Regular.ttf"), 44)
+    assert wrap("a " + "x" * 80 + " b", font, 400) == ["a", "x" * 80, "b"]
+
+
+def test_overlong_excerpt_raises(tmp_path, cfg):
+    body = "palavra " * 400
+    note = one_note(tmp_path, body=body, excerpt=body.strip())
+    with pytest.raises(CardError, match="trecho longo demais para a imagem: escolha um trecho menor"):
+        instagram_card(note, cfg, FONTS)
+
+
+def test_long_excerpt_shrinks_instead_of_failing(tmp_path, cfg):
+    body = "palavra " * 80
+    assert instagram_card(one_note(tmp_path, body=body, excerpt=body.strip()), cfg, FONTS).size == (1080, 1350)
+
+
+def test_long_title_wraps(tmp_path, cfg):
+    note = one_note(tmp_path, title="Um título comprido de nota que não cabe numa linha só da imagem de divulgação, de jeito nenhum")
+    short = one_note(tmp_path / "b", title="Curto")
+    for make in (instagram_card, og_card):
+        assert count_near(make(note, cfg, FONTS), INK, tolerance=10) > count_near(make(short, cfg, FONTS), INK, tolerance=10)
+
+
+def test_title_longer_than_three_lines_raises(tmp_path, cfg):
+    note = one_note(tmp_path, title="palavra comprida " * 20)
+    with pytest.raises(CardError, match="título longo demais"):
+        instagram_card(note, cfg, FONTS)
+    with pytest.raises(CardError, match="título longo demais"):
+        og_card(note, cfg, FONTS)
+
+
+def test_excerpt_cut_from_the_middle_is_marked(tmp_path):
+    assert marked_excerpt(one_note(tmp_path)) == "[...] " + EXCERPT
+
+
+def test_excerpt_that_is_a_whole_sentence_is_not_marked(tmp_path):
+    assert marked_excerpt(one_note(tmp_path, excerpt="Fim da nota.")) == "Fim da nota."
+    assert marked_excerpt(one_note(tmp_path / "b", excerpt="Lendo o livro, percebe-se a coincidência.")) \
+        == "Lendo o livro, percebe-se a coincidência."
+
+
+def test_excerpt_that_stops_mid_sentence_is_marked_at_the_end(tmp_path):
+    assert marked_excerpt(one_note(tmp_path, excerpt="Lendo o livro, percebe-se")) == "Lendo o livro, percebe-se [...]"
+
+
+def test_build_writes_og_png(site):
+    _, out = site
+    for path in ("2026/12/01/nem-tudo-era-italiano/og.png", "2026/12/02/a-social-democracia/og.png"):
+        with Image.open(out / path) as image:
+            assert image.size == (1200, 630) and image.format == "PNG"

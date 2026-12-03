@@ -9,6 +9,7 @@ import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
+from bdv.cards import og_card
 from bdv.config import SiteConfig, load_config
 from bdv.dates import month_heading, notebook_date
 from bdv.notes import Note, load_notes, to_plain_text
@@ -89,6 +90,8 @@ def build_site(root: Path, out_dir: Path) -> None:
             previous=views[i - 1] if i > 0 else None,
             following=views[i + 1] if i + 1 < len(views) else None)
         _write(out_dir, note.url_path.strip("/") + "/index.html", html)
+        with open(out_dir / note.url_path.strip("/") / "og.png", "xb") as f:
+            og_card(note, cfg, root / "static" / "fonts").save(f, "PNG", optimize=True)
         for work in note.works:
             if work.cover:
                 shutil.copyfile(work.cover, out_dir / note.url_path.strip("/") / work.cover.name)
