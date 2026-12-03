@@ -59,7 +59,7 @@ def _pieces(root: Path, args) -> None:
     except CardError as error:
         card, refusal = None, error
     out = fresh_dir(root / "divulgacao" / args.note)
-    with open(out / "imagem.png", "xb") as f:
+    with open(out / "capa-de-divulgacao.png", "xb") as f:
         site_card(cfg, root / "static" / "fonts", (1080, 1080)).save(f, "PNG", optimize=True)
     if card is not None:
         with open(out / "imagem-com-trecho.png", "xb") as f:

@@ -86,8 +86,8 @@ def test_pieces_writes_its_files_twice(project, capsys):
     assert main(["pieces", name], root=project) == 0
     first = Path(capsys.readouterr().out.strip().splitlines()[0])
     assert first == project / "divulgacao" / name
-    assert sorted(p.name for p in first.iterdir()) == ["imagem-com-trecho.png", "imagem.png", "legenda-instagram.txt", "mensagem.txt"]
-    with Image.open(first / "imagem.png") as image:
+    assert sorted(p.name for p in first.iterdir()) == ["capa-de-divulgacao.png", "imagem-com-trecho.png", "legenda-instagram.txt", "mensagem.txt"]
+    with Image.open(first / "capa-de-divulgacao.png") as image:
         assert image.size == (1080, 1080)
     with Image.open(first / "imagem-com-trecho.png") as image:
         assert image.size == (1080, 1350)
@@ -135,5 +135,5 @@ def test_pieces_still_delivers_the_main_files_when_the_excerpt_image_does_not_fi
     assert main(["pieces", "2026-12-05-longa"], root=project) == 0
     printed = capsys.readouterr().out
     folder = project / "divulgacao" / "2026-12-05-longa"
-    assert sorted(p.name for p in folder.iterdir()) == ["imagem.png", "legenda-instagram.txt", "mensagem.txt"]
+    assert sorted(p.name for p in folder.iterdir()) == ["capa-de-divulgacao.png", "legenda-instagram.txt", "mensagem.txt"]
     assert "imagem-com-trecho.png não foi gerada" in printed and "trecho longo demais" in printed

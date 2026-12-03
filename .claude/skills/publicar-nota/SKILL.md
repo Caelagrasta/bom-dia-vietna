@@ -116,7 +116,7 @@ Depois que o site no ar mostrar a nota:
 python -m bdv pieces AAAA-MM-DD-slug
 ```
 
-Mostre o caminho da pasta, o texto da mensagem (WhatsApp e LinkedIn) e o da legenda (Instagram). A imagem para divulgar é `imagem.png` (símbolo e nome do blog); `imagem-com-trecho.png` é opcional e pode não ser gerada se o trecho for longo. O `.docx` precisa estar com as alterações controladas aceitas e sem texto em tabela, ou a conversão recusa. A divulgação é a operadora quem faz.
+Mostre o caminho da pasta, o texto da mensagem (WhatsApp e LinkedIn) e o da legenda (Instagram). A imagem para divulgar é a capa de divulgação, `capa-de-divulgacao.png` (símbolo e nome do blog); `imagem-com-trecho.png` é opcional e pode não ser gerada se o trecho for longo. O `.docx` precisa estar com as alterações controladas aceitas e sem texto em tabela, ou a conversão recusa. A divulgação é a operadora quem faz.
 
 ### 12. Relatório final
 

@@ -26,7 +26,7 @@ python -m venv .venv
 2. No Claude Code, aberto nesta pasta, a operadora diz "publicar nota" e entrega o `.docx`, a data do caderno e, se houver, a foto da capa da obra lida.
 3. O roteiro (`.claude/skills/publicar-nota/SKILL.md`) converte o texto sem alterá-lo, lista as dúvidas de digitação para conferir com o autor, propõe trecho para a imagem e procura o link da obra.
 4. A operadora confere a pré-visualização e diz "pode publicar". O site se atualiza sozinho em poucos minutos.
-5. O comando `pieces` entrega, em `divulgacao/`, a imagem com o símbolo e o nome do blog (`imagem.png`), a mensagem para WhatsApp e LinkedIn, a legenda do Instagram e, como opção, a imagem com o trecho da nota (`imagem-com-trecho.png`). O título da nota vai no texto, não na imagem principal. A divulgação é feita à mão.
+5. O comando `pieces` entrega, em `divulgacao/`, a capa de divulgação, com o símbolo e o nome do blog (`capa-de-divulgacao.png`), a mensagem para WhatsApp e LinkedIn, a legenda do Instagram e, como opção, a imagem com o trecho da nota (`imagem-com-trecho.png`). O título da nota vai no texto, não na imagem principal. A divulgação é feita à mão.
 
 ## Comandos
 
