@@ -101,6 +101,9 @@ a {
 }
 .note-body p {
   margin: 0 0 1rem;
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .signature {
   margin: 1.4rem 0 0;

@@ -233,6 +233,16 @@ def test_css_loads_nothing_from_outside(site):
     assert "#efeee9" in css and "#222222" in css and "#8a2b22" in css
 
 
+def test_paragraphs_are_justified(site):
+    _, out = site
+    css = read(out / "static/style.css")
+    rule = css[css.index(".note-body p {"):]
+    rule = rule[:rule.index("}")]
+    assert "text-align: justify" in rule
+    assert "hyphens: auto" in rule   # keeps the gaps between words small on narrow screens
+    assert '<html lang="pt-BR">' in read(out / "index.html")   # hyphenation needs the language
+
+
 def test_about_hidden_while_pending(site):
     _, out = site
     assert not (out / "sobre").exists()
