@@ -40,7 +40,7 @@ class Tags(HTMLParser):
         return None
 
 
-def make_root(tmp_path, about=None):
+def make_root(tmp_path, about=None, blog=None):
     root = tmp_path / "root"
     root.mkdir()
     shutil.copy(PROJECT_ROOT / "site.toml", root / "site.toml")
@@ -49,6 +49,7 @@ def make_root(tmp_path, about=None):
     (root / "notes").mkdir()
     # tests never depend on the real about text: pending unless a test supplies one
     (root / "content" / "sobre.md").write_text(about if about is not None else "PENDENTE\n", encoding="utf-8")
+    (root / "content" / "sobre-este-blog.md").write_text(blog if blog is not None else "PENDENTE\n", encoding="utf-8")
     return root
 
 
@@ -362,3 +363,38 @@ def test_footer_link_names_the_about_page(tmp_path):
     out = tmp_path / "out"
     build_site(root, out)
     assert '<a href="/sobre/">sobre o autor</a>' in read(out / "index.html")
+
+
+AUTHOR_LINK = '<a href="/sobre/">sobre o autor</a>'
+BLOG_LINK = '<a href="/sobre-este-blog/">sobre este blog</a>'
+
+
+def test_blog_page_and_footer_links(tmp_path):
+    root = make_root(tmp_path, about="## Sobre o autor\n\nUm parágrafo.\n", blog="## Sobre este blog\n")
+    three_notes(root)
+    out = tmp_path / "out"
+    build_site(root, out)
+    blog = read(out / "sobre-este-blog/index.html")
+    assert "<h2>Sobre este blog</h2>" in blog and "<title>Sobre este blog — Bom dia, Vietnã</title>" in blog
+    assert AUTHOR_LINK in blog and BLOG_LINK not in blog          # a page does not link to itself
+    author = read(out / "sobre/index.html")
+    assert BLOG_LINK in author and AUTHOR_LINK not in author
+    for page in ("index.html", "notas/index.html", "2026/12/01/nem-tudo-era-italiano/index.html"):
+        html = read(out / page)
+        assert AUTHOR_LINK in html and BLOG_LINK in html
+
+
+def test_blog_page_hidden_while_pending(tmp_path):
+    root = make_root(tmp_path, about="## Sobre o autor\n\nUm parágrafo.\n")
+    out = tmp_path / "out"
+    build_site(root, out)
+    assert not (out / "sobre-este-blog").exists()
+    assert "sobre este blog" not in read(out / "index.html")
+
+
+def test_header_phrase_opens_the_index_of_notes(site):
+    _, out = site
+    for page in ("index.html", "2026/12/01/nem-tudo-era-italiano/index.html"):
+        assert '<a class="mast-tagline" href="/notas/">notas de Caetano Lagrasta Neto</a>' in read(out / page)
+    index = read(out / "notas/index.html")
+    assert ">Nem tudo era italiano</a>" in index

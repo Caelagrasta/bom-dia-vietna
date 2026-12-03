@@ -23,15 +23,18 @@
 <div class="page">
   <header class="mast">
     <a class="mast-title" href="/"><img class="mast-symbol" src="/static/symbol-small.svg" alt="">{{ site_title }}</a>
-    <span class="mast-tagline">{{ cfg.tagline }}</span>
+    <a class="mast-tagline" href="/notas/">{{ cfg.tagline }}</a>
   </header>
   <main>
 {% block main %}{% endblock %}
   </main>
   <footer class="colophon">
     <p>{{ cfg.colophon }}</p>
-{% if has_about %}
-    <p><a href="/sobre/">sobre o autor</a></p>
+{% set links = [] %}
+{% if has_about and here != "author" %}{% set _ = links.append('<a href="/sobre/">sobre o autor</a>') %}{% endif %}
+{% if has_blog and here != "blog" %}{% set _ = links.append('<a href="/sobre-este-blog/">sobre este blog</a>') %}{% endif %}
+{% if links %}
+    <p>{{ links | join(" · ") | safe }}</p>
 {% endif %}
   </footer>
 </div>

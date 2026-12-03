@@ -78,10 +78,13 @@ def build_site(root: Path, out_dir: Path) -> None:
     about_file = root / "content" / "sobre.md"
     about_md = about_file.read_text(encoding="utf-8") if about_file.is_file() else ABOUT_PENDING_MARK
     has_about = ABOUT_PENDING_MARK not in about_md
+    blog_file = root / "content" / "sobre-este-blog.md"
+    blog_md = blog_file.read_text(encoding="utf-8") if blog_file.is_file() else ABOUT_PENDING_MARK
+    has_blog = ABOUT_PENDING_MARK not in blog_md
 
     env = Environment(loader=FileSystemLoader(root / "templates"),
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
-    env.globals.update(cfg=cfg, has_about=has_about, site_title=cfg.title.upper())
+    env.globals.update(cfg=cfg, has_about=has_about, has_blog=has_blog, here="", site_title=cfg.title.upper())
 
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copytree(root / "static", out_dir / "static")
@@ -117,6 +120,11 @@ def build_site(root: Path, out_dir: Path) -> None:
 
     if has_about:
         _write(out_dir, "sobre/index.html", env.get_template("about.html").render(
-            body=Markup(markdown.markdown(about_md)), page_url=cfg.base_url + "/sobre/"))
+            body=Markup(markdown.markdown(about_md)), page_url=cfg.base_url + "/sobre/",
+            page_title="Sobre o autor", here="author"))
+    if has_blog:
+        _write(out_dir, "sobre-este-blog/index.html", env.get_template("about.html").render(
+            body=Markup(markdown.markdown(blog_md)), page_url=cfg.base_url + "/sobre-este-blog/",
+            page_title="Sobre este blog", here="blog"))
 
     write_feed(notes, cfg, out_dir)
