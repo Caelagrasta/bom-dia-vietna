@@ -3,7 +3,6 @@
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
-from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -70,7 +69,7 @@ def to_plain_text(body_md: str) -> str:
     extractor = _TextExtractor()
     extractor.feed(markdown.markdown(body_md))
     extractor.close()
-    return normalize_space(unescape("".join(extractor.parts)))
+    return normalize_space("".join(extractor.parts))   # the parser already decoded the entities
 
 
 def _fail(note_dir: Path, message: str):
