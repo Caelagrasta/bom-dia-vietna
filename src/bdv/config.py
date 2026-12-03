@@ -17,6 +17,7 @@ class SiteConfig:
     signature: str
     base_url: str
     home_previous_count: int
+    colophon: str
 
 
 def load_config(root: Path) -> SiteConfig:
@@ -29,4 +30,5 @@ def load_config(root: Path) -> SiteConfig:
         signature=data["signature"],
         base_url=data["base_url"].rstrip("/"),
         home_previous_count=int(data["home_previous_count"]),
+        colophon=data["colophon"],
     )

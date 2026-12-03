@@ -4,3 +4,4 @@ author = "Caetano Lagrasta Neto"
 signature = "Caetano Lagrasta"
 base_url = "https://bomdiavietna.blog.br"
 home_previous_count = 10
+colophon = "Notas pensadas e escritas à mão por Caetano Lagrasta Neto. Estrutura do site: Claude (Anthropic)."
