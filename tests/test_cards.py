@@ -68,11 +68,29 @@ def test_margins_stay_empty(tmp_path, cfg):
 
 def test_symbol_is_drawn_on_both_cards(tmp_path, cfg):
     note = one_note(tmp_path)
-    for card in (instagram_card(note, cfg, FONTS), og_card(note, cfg, FONTS)):
-        w, _ = card.size
-        corner = (w // 2, 90, w - 90, 320)
-        assert count_near(card, CAP_GREEN, corner) > 150
-        assert count_near(card, FLAG_RED, corner) > 30
+    card = instagram_card(note, cfg, FONTS)
+    corner = (card.width // 2, 90, card.width - 90, 320)
+    assert count_near(card, CAP_GREEN, corner) > 150
+    assert count_near(card, FLAG_RED, corner) > 30
+    middle = (300, 60, 900, 330)
+    assert count_near(og_card(note, cfg, FONTS), CAP_GREEN, middle) > 150
+    assert count_near(og_card(note, cfg, FONTS), FLAG_RED, middle) > 30
+
+
+def test_link_preview_keeps_everything_in_the_middle_square(tmp_path, cfg):
+    """Chat apps crop the wide image to a square: only the symbol and the site name, centred, nothing at the sides."""
+    long_title = "Um título comprido de nota que não cabe numa linha só"
+    for note in (one_note(tmp_path), one_note(tmp_path / "b", title=long_title)):
+        card = og_card(note, cfg, FONTS).convert("RGB")
+        for side in ((0, 0, 300, 630), (900, 0, 1200, 630)):
+            assert [p for _, p in colors_of(card.crop(side))] == [PAPER], side
+        assert count_near(card, DATE_RED, tolerance=10) == 0          # no date
+        assert count_near(card, INK, (300, 330, 900, 630), tolerance=10) > 300   # the site name, under the symbol
+        left = count_near(card, INK, (300, 0, 600, 630), tolerance=10)
+        right = count_near(card, INK, (600, 0, 900, 630), tolerance=10)
+        assert abs(left - right) < 0.35 * max(left, right)            # centred
+    cards = [og_card(one_note(tmp_path / "c"), cfg, FONTS), og_card(one_note(tmp_path / "d", title="Outro título"), cfg, FONTS)]
+    assert cards[0].tobytes() == cards[1].tobytes()                   # the same for every note
 
 
 def test_symbol_image_comes_from_the_approved_drawing():
@@ -114,16 +132,15 @@ def test_long_excerpt_shrinks_instead_of_failing(tmp_path, cfg):
 def test_long_title_wraps(tmp_path, cfg):
     note = one_note(tmp_path, title="Um título comprido de nota que não cabe numa linha só da imagem de divulgação, de jeito nenhum")
     short = one_note(tmp_path / "b", title="Curto")
-    for make in (instagram_card, og_card):
-        assert count_near(make(note, cfg, FONTS), INK, tolerance=10) > count_near(make(short, cfg, FONTS), INK, tolerance=10)
+    assert (count_near(instagram_card(note, cfg, FONTS), INK, tolerance=10)
+            > count_near(instagram_card(short, cfg, FONTS), INK, tolerance=10))
 
 
 def test_title_longer_than_three_lines_raises(tmp_path, cfg):
     note = one_note(tmp_path, title="palavra comprida " * 20)
     with pytest.raises(CardError, match="título longo demais"):
         instagram_card(note, cfg, FONTS)
-    with pytest.raises(CardError, match="título longo demais"):
-        og_card(note, cfg, FONTS)
+    assert og_card(note, cfg, FONTS).size == (1200, 630)        # the link preview does not carry the note title
 
 
 def test_excerpt_cut_from_the_middle_is_marked(tmp_path):

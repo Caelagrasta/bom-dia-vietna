@@ -158,7 +158,15 @@ def instagram_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
 
 
 def og_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
+    """Link preview: only the symbol and the site name, centred, inside the middle square that chat apps keep."""
     size = (1200, 630)
-    image, draw, _ = _sheet(size, note, fonts_dir, symbol_width=230, date_size=40, title_sizes=range(52, 32, -4))
-    _footer(draw, size, fonts_dir, cfg.signature, cfg.title.upper(), HEAD_FONT, 28)
+    width, height = size
+    image = Image.new("RGB", size, PAPER)
+    draw = ImageDraw.Draw(image)
+    symbol = symbol_image(Path(fonts_dir).parent / "symbol.svg", 340)
+    name, text_size, gap = cfg.title.upper(), 60, 56
+    font = _font(fonts_dir, HEAD_FONT, text_size)
+    top = (height - (symbol.height + gap + text_size)) // 2
+    image.paste(symbol, ((width - symbol.width) // 2, top), symbol)
+    draw.text((width / 2, top + symbol.height + gap + text_size), name, font=font, fill=INK, anchor="ms")
     return image
