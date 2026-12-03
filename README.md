@@ -20,6 +20,37 @@ python -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
+## Rotina de uma nota nova
+
+1. O autor escreve a nota no caderno; a operadora digita num `.docx` e o autor aprova.
+2. No Claude Code, aberto nesta pasta, a operadora diz "publicar nota" e entrega o `.docx`, a data do caderno e, se houver, a foto da capa da obra lida.
+3. O roteiro (`.claude/skills/publicar-nota/SKILL.md`) converte o texto sem alterá-lo, lista as dúvidas de digitação para conferir com o autor, propõe trecho para a imagem e procura o link da obra.
+4. A operadora confere a pré-visualização e diz "pode publicar". O site se atualiza sozinho em poucos minutos.
+5. O comando `pieces` entrega, em `divulgacao/`, a imagem do Instagram, a mensagem para WhatsApp e LinkedIn e a legenda. A divulgação é feita à mão.
+
+## Comandos
+
+Rodam nesta pasta, com `.venv\Scripts\python -m bdv <comando>`:
+
+| Comando | O que faz |
+|---|---|
+| `check` | Valida todas as notas e confere a identidade de commit. |
+| `build --out PASTA` | Monta o site numa pasta nova ou vazia. |
+| `preview` | Monta o site numa pasta temporária nova e diz como abri-lo no navegador. |
+| `doubts ARQUIVO` | Lista dúvidas de digitação de um `.docx` ou de uma nota. Só aponta; não corrige. |
+| `pieces AAAA-MM-DD-slug` | Grava a imagem e os textos de divulgação de uma nota. |
+
+## Corrigir uma nota já publicada
+
+A correção é manual, de propósito: nenhum comando reescreve uma nota.
+
+1. Edite à mão o `index.md` da nota, sem mudar `date` nem `slug` (o endereço publicado não pode mudar).
+2. `python -m bdv check` e depois `python -m bdv preview`, para conferir.
+3. Commit e push: `git commit -m "note: AAAA-MM-DD slug (correção)"`.
+4. Se a correção atingiu o título ou o trecho da imagem, rode `pieces` de novo: as peças novas saem numa pasta com final `-2`, e as antigas ficam onde estavam.
+
+O git guarda a versão anterior de cada nota.
+
 ## Regras do projeto
 
 - As palavras do autor nunca são alteradas por programa.

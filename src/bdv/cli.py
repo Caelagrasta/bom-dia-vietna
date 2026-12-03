@@ -18,7 +18,8 @@ from bdv.social import instagram_caption, message
 def _check(root: Path, args) -> None:
     notes = load_notes(root / "notes")
     check_git_identity(root)
-    print(f"tudo certo: {len(notes)} notas válidas; identidade de commit conferida")
+    count = "1 nota válida" if len(notes) == 1 else f"{len(notes)} notas válidas"
+    print(f"tudo certo: {count}; identidade de commit conferida")
 
 
 def _build(root: Path, args) -> None:
@@ -43,7 +44,8 @@ def _doubts(root: Path, args) -> None:
     doubts = find_doubts(text)
     for doubt in doubts:
         print("-", doubt)
-    print(f"{len(doubts)} dúvidas a conferir com o autor" if doubts else "nenhuma dúvida encontrada")
+    count = "1 dúvida" if len(doubts) == 1 else f"{len(doubts)} dúvidas"
+    print(f"{count} a conferir com o autor" if doubts else "nenhuma dúvida encontrada")
 
 
 def _pieces(root: Path, args) -> None:

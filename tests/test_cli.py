@@ -111,3 +111,16 @@ def test_runs_as_a_module(project):
     result = subprocess.run([sys.executable, "-m", "bdv", "check"], cwd=project, capture_output=True, text=True,
                             encoding="utf-8")
     assert result.returncode == 0, result.stderr
+
+
+def test_messages_agree_in_number(tmp_path, capsys):
+    root = make_root(tmp_path)
+    make_note(root / "notes")
+    subprocess.run(["git", "-C", str(root), "init", "-q"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(root), "config", "--local", "user.email", "autor@exemplo.test"], check=True)
+    assert main(["check"], root=root) == 0
+    assert "1 nota válida;" in capsys.readouterr().out
+    text = tmp_path / "t.md"
+    text.write_text("Um texto (aberto.", encoding="utf-8")
+    assert main(["doubts", str(text)], root=root) == 0
+    assert "1 dúvida a conferir" in capsys.readouterr().out
