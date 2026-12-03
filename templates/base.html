@@ -33,9 +33,9 @@
 {% set links = [] %}
 {% if has_about and here != "author" %}{% set _ = links.append('<a href="/sobre/">sobre o autor</a>') %}{% endif %}
 {% if has_blog and here != "blog" %}{% set _ = links.append('<a href="/sobre-este-blog/">sobre este blog</a>') %}{% endif %}
-{% if links %}
-    <p>{{ links | join(" · ") | safe }}</p>
-{% endif %}
+{% for link in links %}
+    <p>{{ link | safe }}</p>
+{% endfor %}
   </footer>
 </div>
 </body>
