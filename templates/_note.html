@@ -1,0 +1,22 @@
+    <article class="note">
+      <p class="note-date">{{ note.date }}</p>
+      <h1 class="note-title">{{ note.title }}</h1>
+      <div class="note-body">
+{{ note.body }}
+      </div>
+      <p class="signature">{{ cfg.signature }}</p>
+{% for work in note.works %}
+      <aside class="work">
+{% if work.cover %}
+        <img src="{{ work.cover }}" alt="Capa da obra" loading="lazy">
+{% endif %}
+        <div>
+          <span class="work-label">OBRA LIDA</span>
+          <span class="work-reference">{{ work.reference }}</span>
+{% if work.url %}
+          <a class="work-link" href="{{ work.url }}" rel="noopener">{{ work.link_label }}</a>
+{% endif %}
+        </div>
+      </aside>
+{% endfor %}
+    </article>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Todas as notas — {{ cfg.title }}{% endblock %}
+{% block main %}
+    <p class="label">Todas as notas</p>
+{% for month in months %}
+    <h2 class="month">{{ month.heading }}</h2>
+    <ul class="rows">
+{% for item in month.notes %}
+      <li><span class="row-date">{{ item.date }}</span><a href="{{ item.url_path }}">{{ item.title }}</a></li>
+{% endfor %}
+    </ul>
+{% endfor %}
+{% endblock %}

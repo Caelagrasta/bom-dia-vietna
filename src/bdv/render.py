@@ -1,0 +1,108 @@
+"""Builds the static site from the notes. Never deletes or overwrites: the output folder must be new or empty."""
+
+import re
+import shutil
+from itertools import groupby
+from pathlib import Path
+
+import markdown
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup
+
+from bdv.config import SiteConfig, load_config
+from bdv.dates import month_heading, notebook_date
+from bdv.notes import Note, load_notes, to_plain_text
+
+ABOUT_PENDING_MARK = "PENDENTE"
+SENTENCE_END = re.compile(r"^(.*?[.?!])\s+(?=[A-ZÀ-Ý\"“‘'¿¡(\[])", re.S)
+
+
+class BuildError(Exception):
+    """The site could not be built."""
+
+
+def opening(note: Note, limit: int = 300) -> str:
+    """The literal opening of the note: its first sentence, cut with ' [...]' if longer than limit."""
+    paragraphs = [block for block in re.split(r"\n\s*\n", note.body_md) if block.strip()]
+    first = to_plain_text(paragraphs[0]) if paragraphs else ""
+    match = SENTENCE_END.match(first)
+    sentence = match.group(1) if match else first
+    if len(sentence) <= limit:
+        return sentence
+    return sentence[:limit].rsplit(" ", 1)[0] + " [...]"
+
+
+def _inline_markdown(text: str) -> Markup:
+    html = markdown.markdown(text)
+    return Markup(re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S))
+
+
+def _note_view(note: Note, cfg: SiteConfig) -> dict:
+    return {
+        "title": note.title,
+        "date": notebook_date(note.date),
+        "url_path": note.url_path,
+        "url": cfg.base_url + note.url_path,
+        "body": Markup(markdown.markdown(note.body_md)),
+        "opening": opening(note),
+        "works": [{
+            "reference": _inline_markdown(work.reference),
+            "url": work.url,
+            "link_label": work.link_label,
+            "cover": note.url_path + work.cover.name if work.cover else None,
+        } for work in note.works],
+    }
+
+
+def _write(out_dir: Path, relative: str, html: str):
+    target = out_dir / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "x", encoding="utf-8", newline="\n") as f:
+        f.write(html)
+
+
+def build_site(root: Path, out_dir: Path) -> None:
+    root, out_dir = Path(root), Path(out_dir)
+    if out_dir.exists() and any(out_dir.iterdir()):
+        raise BuildError(f"output folder is not empty, refusing to write into it: {out_dir}")
+    cfg = load_config(root)
+    notes = load_notes(root / "notes")
+
+    about_file = root / "content" / "sobre.md"
+    about_md = about_file.read_text(encoding="utf-8") if about_file.is_file() else ABOUT_PENDING_MARK
+    has_about = ABOUT_PENDING_MARK not in about_md
+
+    env = Environment(loader=FileSystemLoader(root / "templates"),
+                      autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
+    env.globals.update(cfg=cfg, has_about=has_about, site_title=cfg.title.upper())
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(root / "static", out_dir / "static")
+
+    views = [_note_view(note, cfg) for note in notes]
+
+    for i, (note, view) in enumerate(zip(notes, views)):
+        html = env.get_template("note.html").render(
+            note=view, page_url=view["url"],
+            previous=views[i - 1] if i > 0 else None,
+            following=views[i + 1] if i + 1 < len(views) else None)
+        _write(out_dir, note.url_path.strip("/") + "/index.html", html)
+        for work in note.works:
+            if work.cover:
+                shutil.copyfile(work.cover, out_dir / note.url_path.strip("/") / work.cover.name)
+
+    latest = views[-1] if views else None
+    earlier = views[-2::-1][:cfg.home_previous_count]
+    _write(out_dir, "index.html", env.get_template("home.html").render(
+        note=latest, earlier=earlier, page_url=cfg.base_url + "/"))
+
+    months = [{"heading": month_heading(group_notes[0].date),
+               "notes": [views[notes.index(n)] for n in group_notes]}
+              for _, group in groupby(reversed(notes), key=lambda n: (n.date.year, n.date.month))
+              for group_notes in [list(group)]]
+    _write(out_dir, "notas/index.html", env.get_template("all.html").render(
+        months=months, page_url=cfg.base_url + "/notas/"))
+
+    if has_about:
+        _write(out_dir, "sobre/index.html", env.get_template("about.html").render(
+            body=Markup(markdown.markdown(about_md)), page_url=cfg.base_url + "/sobre/"))

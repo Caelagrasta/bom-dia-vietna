@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block main %}
+{% if note %}
+{% include "_note.html" %}
+{% endif %}
+{% if earlier %}
+    <section class="earlier">
+      <p class="label">Notas anteriores</p>
+      <ul class="rows">
+{% for item in earlier %}
+        <li><span class="row-date">{{ item.date }}</span><a href="{{ item.url_path }}">{{ item.title }}</a></li>
+{% endfor %}
+      </ul>
+      <p class="more"><a href="/notas/">→ todas as notas</a></p>
+    </section>
+{% endif %}
+{% endblock %}

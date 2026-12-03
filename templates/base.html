@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ cfg.title }} — {{ cfg.tagline }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ cfg.tagline }}{% endblock %}">
+<meta name="author" content="{{ cfg.author }}">
+{% block social %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ cfg.title }}">
+<meta property="og:description" content="{{ cfg.tagline }}">
+{% endblock %}
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:site_name" content="{{ cfg.title }}">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="{{ page_url }}">
+<link rel="icon" type="image/svg+xml" href="/static/symbol.svg">
+<link rel="alternate" type="application/rss+xml" title="{{ cfg.title }}" href="/feed.xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <a class="mast-title" href="/"><img class="mast-symbol" src="/static/symbol.svg" alt="">{{ site_title }}</a>
+    <span class="mast-tagline">{{ cfg.tagline }}</span>
+  </header>
+  <main>
+{% block main %}{% endblock %}
+  </main>
+  <footer class="colophon">
+    <p>{{ cfg.colophon }}</p>
+{% if has_about %}
+    <p><a href="/sobre/">sobre</a></p>
+{% endif %}
+  </footer>
+</div>
+</body>
+</html>

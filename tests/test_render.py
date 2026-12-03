@@ -1,0 +1,304 @@
+import shutil
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+
+from bdv.notes import load_notes
+from bdv.render import BuildError, build_site, opening
+from conftest import make_note
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+COLOPHON = "Notas pensadas e escritas à mão por Caetano Lagrasta Neto. Estrutura do site: Claude (Anthropic)."
+NOTE_1 = "2026/12/01/nem-tudo-era-italiano/index.html"
+NOTE_2 = "2026/12/02/a-social-democracia/index.html"
+NOTE_0 = "2026/11/30/nota-antiga/index.html"
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+class Tags(HTMLParser):
+    """Collects (tag, attributes) so tests compare decoded attribute values."""
+
+    def __init__(self, html):
+        super().__init__()
+        self.tags = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def all(self, tag):
+        return [attrs for name, attrs in self.tags if name == tag]
+
+    def meta(self, key):
+        for attrs in self.all("meta"):
+            if attrs.get("property") == key or attrs.get("name") == key:
+                return attrs.get("content")
+        return None
+
+
+def make_root(tmp_path, about=None):
+    root = tmp_path / "root"
+    root.mkdir()
+    shutil.copy(PROJECT_ROOT / "site.toml", root / "site.toml")
+    for name in ("templates", "static", "content"):
+        shutil.copytree(PROJECT_ROOT / name, root / name)
+    (root / "notes").mkdir()
+    if about is not None:
+        (root / "content" / "sobre.md").write_text(about, encoding="utf-8")
+    return root
+
+
+def three_notes(root):
+    notes = root / "notes"
+    make_note(notes, date="2026-11-30", slug="nota-antiga", title="Nota antiga",
+              body="Texto da nota antiga.", excerpt="Texto da nota antiga.",
+              works=[{"kind": "article", "reference": "AUTOR. Artigo um.", "url": "https://exemplo.test/artigo"},
+                     {"kind": "book", "reference": "AUTOR. Livro esgotado.", "link_unavailable": True}])
+    make_note(notes, date="2026-12-01", slug="nem-tudo-era-italiano", title="Nem tudo era italiano",
+              body="Lendo o livro *nem tudo era italiano*, percebe-se a coincidência.\n\nFim da nota um.",
+              excerpt="Fim da nota um.", files=("capa.jpg",),
+              works=[{"kind": "book", "reference": "SANTOS, Carlos. *Nem tudo era italiano*. 2017.",
+                      "url": "https://exemplo.test/livro", "cover": "capa.jpg"}])
+    make_note(notes, date="2026-12-02", slug="a-social-democracia", title="A social-democracia",
+              body="Prosseguindo na leitura do ensaio.\n\nÚltima frase da nota dois.",
+              excerpt="Última frase da nota dois.")
+
+
+@pytest.fixture
+def site(tmp_path):
+    root = make_root(tmp_path)
+    three_notes(root)
+    out = tmp_path / "out"
+    build_site(root, out)
+    return root, out
+
+
+def test_home_shows_latest_note_whole(site):
+    _, out = site
+    html = read(out / "index.html")
+    assert "BOM DIA, VIETNÃ" in html and "notas de Caetano Lagrasta Neto" in html
+    assert "2/XII/2026" in html and "A social-democracia" in html
+    assert "Última frase da nota dois." in html
+    assert "Notas anteriores" in html and 'href="/notas/"' in html
+
+
+def test_home_lists_previous_notes_newest_first(site):
+    _, out = site
+    html = read(out / "index.html")
+    assert 'href="/2026/12/01/nem-tudo-era-italiano/"' in html and "1/XII/2026" in html
+    assert html.index("Nem tudo era italiano") < html.index("Nota antiga")
+    assert "Fim da nota um." not in html
+
+
+def test_late_note_does_not_take_home(tmp_path):
+    root = make_root(tmp_path)
+    three_notes(root)
+    make_note(root / "notes", date="2026-11-29", slug="atrasada", title="Nota atrasada",
+              body="Texto atrasado.", excerpt="Texto atrasado.")
+    out = tmp_path / "out"
+    build_site(root, out)
+    html = read(out / "index.html")
+    assert "Última frase da nota dois." in html and "Texto atrasado." not in html
+    assert (out / "2026/11/29/atrasada/index.html").exists()
+
+
+def test_colophon_on_every_page(site):
+    _, out = site
+    pages = list(out.rglob("*.html"))
+    assert len(pages) >= 5
+    for page in pages:
+        assert COLOPHON in read(page)
+
+
+def test_symbol_on_every_page(site):
+    _, out = site
+    for page in out.rglob("*.html"):
+        tags = Tags(read(page))
+        assert any(a.get("src") == "/static/symbol.svg" for a in tags.all("img")), page
+        assert any(a.get("rel") == "icon" and a.get("href") == "/static/symbol.svg" for a in tags.all("link")), page
+
+
+def test_static_files_are_copied(site):
+    _, out = site
+    assert (out / "static/style.css").is_file()
+    assert (out / "static/symbol.svg").is_file()
+    assert (out / "static/fonts/SpecialElite-Regular.ttf").is_file()
+    assert (out / "static/fonts/CourierPrime-Regular.ttf").is_file()
+
+
+def test_note_page_structure(site):
+    _, out = site
+    html = read(out / NOTE_1)
+    order = [html.index("1/XII/2026"), html.index("Nem tudo era italiano</h1>"),
+             html.index("Fim da nota um."), html.index("Caetano Lagrasta</p>"), html.index("OBRA LIDA")]
+    assert order == sorted(order)
+    assert "<em>nem tudo era italiano</em>" in html
+    assert "comprar o livro" in html and 'href="https://exemplo.test/livro"' in html
+
+
+def test_note_head(site):
+    _, out = site
+    tags = Tags(read(out / NOTE_1))
+    assert "<title>Nem tudo era italiano — Bom dia, Vietnã</title>" in read(out / NOTE_1)
+    assert tags.meta("og:title") == "Nem tudo era italiano"
+    assert tags.meta("og:url") == "https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/"
+    assert tags.meta("og:image") == "https://bomdiavietna.blog.br/2026/12/01/nem-tudo-era-italiano/og.png"
+    assert tags.meta("og:type") == "article"
+    assert tags.meta("og:description") == "Lendo o livro nem tudo era italiano, percebe-se a coincidência."
+    assert tags.meta("twitter:card") == "summary_large_image"
+    assert any(a.get("type") == "application/rss+xml" and a.get("href") == "/feed.xml" for a in tags.all("link"))
+
+
+def test_cover_is_copied_and_shown(site):
+    _, out = site
+    assert (out / "2026/12/01/nem-tudo-era-italiano/capa.jpg").is_file()
+    tags = Tags(read(out / NOTE_1))
+    assert any(a.get("src") == "/2026/12/01/nem-tudo-era-italiano/capa.jpg" for a in tags.all("img"))
+
+
+def test_prev_next(site):
+    _, out = site
+    first, middle, last = read(out / NOTE_0), read(out / NOTE_1), read(out / NOTE_2)
+    assert "nota anterior" not in first and "nota seguinte" in first
+    assert "nota anterior" in middle and "nota seguinte" in middle
+    assert 'href="/2026/11/30/nota-antiga/"' in middle and 'href="/2026/12/02/a-social-democracia/"' in middle
+    assert "nota anterior" in last and "nota seguinte" not in last
+    assert "todas as notas" in middle
+
+
+def test_all_notes_grouped_by_month(site):
+    _, out = site
+    html = read(out / "notas/index.html")
+    assert html.index("XII/2026</h2>") < html.index("XI/2026</h2>")
+    assert html.index("2/XII/2026") < html.index("1/XII/2026") < html.index("30/XI/2026")
+    assert 'href="/2026/12/02/a-social-democracia/"' in html
+
+
+def test_note_without_works(site):
+    _, out = site
+    assert "OBRA LIDA" not in read(out / NOTE_2)
+
+
+def test_two_works_one_without_cover_or_link(site):
+    _, out = site
+    html = read(out / NOTE_0)
+    assert html.count("OBRA LIDA") == 2
+    assert "Livro esgotado." in html
+    work_links = [a for a in Tags(html).all("a") if a.get("href", "").startswith("http")]
+    assert [a["href"] for a in work_links] == ["https://exemplo.test/artigo"]
+    assert "ler o texto" in html and "comprar o livro" not in html
+
+
+def test_special_characters_survive(tmp_path):
+    root = make_root(tmp_path)
+    make_note(root / "notes", slug="aspas", title='Aspas "duplas" & <tags>',
+              body='¿como "sair da toca"? Depois, R&D < tudo.', excerpt='¿como "sair da toca"?')
+    out = tmp_path / "out"
+    build_site(root, out)
+    html = read(out / "2026/12/01/aspas/index.html")
+    tags = Tags(html)
+    assert tags.meta("og:title") == 'Aspas "duplas" & <tags>'
+    assert tags.meta("og:description") == '¿como "sair da toca"?'
+    assert "<tags>" not in html
+    assert "¿como" in html and "R&amp;D &lt; tudo." in html
+
+
+def test_no_scripts_no_external_resources(site):
+    _, out = site
+    for page in out.rglob("*.html"):
+        html = read(page)
+        tags = Tags(html)
+        assert "<script" not in html.lower()
+        for tag in ("img", "source", "iframe", "video", "audio"):
+            for attrs in tags.all(tag):
+                assert attrs.get("src", "/").startswith("/"), (page, attrs)
+        for attrs in tags.all("link"):
+            if attrs.get("rel") == "canonical":   # the page's own address, not a loaded resource
+                assert attrs["href"].startswith("https://bomdiavietna.blog.br/"), (page, attrs)
+            else:
+                assert attrs["href"].startswith("/"), (page, attrs)
+        for attrs in tags.all("a"):
+            href = attrs.get("href", "/")
+            assert href.startswith("/") or href.startswith("https://exemplo.test/"), (page, href)
+
+
+def test_css_loads_nothing_from_outside(site):
+    _, out = site
+    css = read(out / "static/style.css")
+    assert "http" not in css and "@import" not in css
+    assert "#efeee9" in css and "#222222" in css and "#8a2b22" in css
+
+
+def test_about_hidden_while_pending(site):
+    _, out = site
+    assert not (out / "sobre").exists()
+    assert 'href="/sobre/"' not in read(out / "index.html")
+
+
+def test_about_shown_when_written(tmp_path):
+    root = make_root(tmp_path, about="Caetano escreve notas em cadernos desde *1964*.\n")
+    three_notes(root)
+    out = tmp_path / "out"
+    build_site(root, out)
+    about = read(out / "sobre/index.html")
+    assert "cadernos desde <em>1964</em>" in about and COLOPHON in about
+    assert 'href="/sobre/"' in read(out / "index.html")
+
+
+def test_refuses_nonempty_out_dir(tmp_path):
+    root = make_root(tmp_path)
+    three_notes(root)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "keep.txt").write_text("precious", encoding="utf-8")
+    with pytest.raises(BuildError):
+        build_site(root, out)
+    assert [p.name for p in out.iterdir()] == ["keep.txt"]
+    assert read(out / "keep.txt") == "precious"
+
+
+def test_accepts_existing_empty_out_dir(tmp_path):
+    root = make_root(tmp_path)
+    three_notes(root)
+    out = tmp_path / "out"
+    out.mkdir()
+    build_site(root, out)
+    assert (out / "index.html").is_file()
+
+
+def test_site_without_notes_still_builds(tmp_path):
+    root = make_root(tmp_path)
+    out = tmp_path / "out"
+    build_site(root, out)
+    assert COLOPHON in read(out / "index.html")
+
+
+def _note_with_body(tmp_path, body):
+    notes = tmp_path / "n"
+    notes.mkdir()
+    make_note(notes, body=body, excerpt=body.split()[0])
+    return load_notes(notes)[0]
+
+
+def test_opening_is_the_first_sentence(tmp_path):
+    assert opening(_note_with_body(tmp_path, "Frase curta. Segunda frase.")) == "Frase curta."
+
+
+def test_opening_does_not_stop_at_page_abbreviations(tmp_path):
+    note = _note_with_body(tmp_path, "Como se lê às pp. 50-51 do ensaio. Outra frase.")
+    assert opening(note) == "Como se lê às pp. 50-51 do ensaio."
+
+
+def test_opening_stays_inside_the_first_paragraph(tmp_path):
+    note = _note_with_body(tmp_path, "Parágrafo sem ponto final\n\nSegundo parágrafo.")
+    assert opening(note) == "Parágrafo sem ponto final"
+
+
+def test_opening_marks_the_cut_of_a_long_sentence(tmp_path):
+    text = opening(_note_with_body(tmp_path, "palavra " * 100), limit=300)
+    assert text.endswith(" [...]") and len(text) <= 306
+    assert set(text[:-6].split(" ")) == {"palavra"}
