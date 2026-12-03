@@ -8,8 +8,14 @@
 <meta name="author" content="{{ cfg.author }}">
 {% block social %}
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{ cfg.title }}">
+<meta property="og:title" content="{% block share_title %}{{ cfg.title }}{% endblock %}">
 <meta property="og:description" content="{{ cfg.tagline }}">
+{% if latest_note %}
+<meta property="og:image" content="{{ latest_note.url }}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
 {% endblock %}
 <meta property="og:url" content="{{ page_url }}">
 <meta property="og:site_name" content="{{ cfg.title }}">

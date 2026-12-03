@@ -90,6 +90,7 @@ def build_site(root: Path, out_dir: Path) -> None:
     shutil.copytree(root / "static", out_dir / "static")
 
     views = [note_view(note, cfg) for note in notes]
+    env.globals["latest_note"] = views[-1] if views else None   # pages without a card of their own share its image
 
     for i, (note, view) in enumerate(zip(notes, views)):
         html = env.get_template("note.html").render(

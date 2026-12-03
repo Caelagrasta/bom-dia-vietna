@@ -398,3 +398,22 @@ def test_header_phrase_opens_the_index_of_notes(site):
         assert '<a class="mast-tagline" href="/notas/">notas de Caetano Lagrasta</a>' in read(out / page)
     index = read(out / "notas/index.html")
     assert ">Nem tudo era italiano</a>" in index
+
+
+def test_every_page_shares_with_an_image(site):
+    _, out = site
+    latest = '<meta property="og:image" content="https://bomdiavietna.blog.br/2026/12/02/a-social-democracia/og.png">'
+    for page in ("index.html", "notas/index.html"):
+        html = read(out / page)
+        assert latest in html and '<meta name="twitter:card" content="summary_large_image">' in html
+    home = read(out / "index.html")
+    assert '<meta property="og:title" content="A social-democracia — Bom dia, Vietnã">' in home
+    own = read(out / "2026/12/01/nem-tudo-era-italiano/index.html")
+    assert own.count('property="og:image"') == 1 and "2026/12/01/nem-tudo-era-italiano/og.png" in own
+
+
+def test_site_without_notes_has_no_share_image(tmp_path):
+    root = make_root(tmp_path)
+    out = tmp_path / "out"
+    build_site(root, out)
+    assert 'property="og:image"' not in read(out / "index.html")
