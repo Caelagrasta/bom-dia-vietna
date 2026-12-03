@@ -1,6 +1,7 @@
 from datetime import date
 
-from bdv.dates import long_date, month_heading, notebook_date, notebook_day_month
+import bdv.dates
+from bdv.dates import month_heading, notebook_date
 
 
 def test_notebook_date():
@@ -9,15 +10,11 @@ def test_notebook_date():
     assert notebook_date(date(2027, 8, 9)) == "9/VIII/2027"
 
 
-def test_notebook_day_month():
-    assert notebook_day_month(date(2026, 12, 2)) == "2/XII"
+def test_month_heading_uses_the_same_notebook_style():
+    assert month_heading(date(2026, 12, 2)) == "XII/2026"
+    assert month_heading(date(2027, 1, 23)) == "I/2027"
 
 
-def test_long_date():
-    assert long_date(date(2026, 12, 1)) == "1º de dezembro de 2026"
-    assert long_date(date(2026, 12, 2)) == "2 de dezembro de 2026"
-    assert long_date(date(2027, 3, 15)) == "15 de março de 2027"
-
-
-def test_month_heading():
-    assert month_heading(date(2026, 12, 2)) == "DEZEMBRO DE 2026"
+def test_there_is_a_single_date_format():
+    assert not hasattr(bdv.dates, "long_date")
+    assert not hasattr(bdv.dates, "notebook_day_month")
