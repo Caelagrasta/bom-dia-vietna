@@ -145,3 +145,9 @@ def test_build_writes_og_png(site):
     for path in ("2026/12/01/nem-tudo-era-italiano/og.png", "2026/12/02/a-social-democracia/og.png"):
         with Image.open(out / path) as image:
             assert image.size == (1200, 630) and image.format == "PNG"
+
+
+def test_instagram_card_carries_the_site_name_beside_the_symbol(tmp_path, cfg):
+    card = instagram_card(one_note(tmp_path), cfg, FONTS)
+    name_area = (96, 96, 540, 150)                 # top left, level with the top of the symbol
+    assert count_near(card, INK, name_area, tolerance=10) > 400

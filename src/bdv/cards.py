@@ -135,6 +135,8 @@ def _footer(draw, size, fonts_dir: Path, left: str, right: str, right_font: str,
 def instagram_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
     size = (1080, 1350)
     image, draw, y = _sheet(size, note, fonts_dir, symbol_width=260, date_size=46, title_sizes=range(54, 34, -4))
+    draw.text((MARGIN, MARGIN + 40), cfg.title.upper(), font=_font(fonts_dir, HEAD_FONT, 38),
+              fill=INK, anchor="ls")              # the site name, level with the symbol
     address = re.sub(r"^https?://", "", cfg.base_url)
     rule = _footer(draw, size, fonts_dir, cfg.signature, address, BODY_FONT, 32)
 
