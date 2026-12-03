@@ -279,7 +279,7 @@ def test_about_page_with_sections_and_contact(tmp_path):
     html = read(out / "sobre/index.html")
     assert "<h2>Sobre o autor</h2>" in html and "<h2>Sobre este blog</h2>" in html
     assert 'href="mailto:autor@exemplo.test"' in html
-    assert "<title>Sobre — Bom dia, Vietnã</title>" in html
+    assert "<title>Sobre o autor — Bom dia, Vietnã</title>" in html
     assert ".note-body h2 {" in read(out / "static/style.css")
 
 
@@ -341,3 +341,23 @@ def test_opening_marks_the_cut_of_a_long_sentence(tmp_path):
     text = opening(_note_with_body(tmp_path, "palavra " * 100), limit=300)
     assert text.endswith(" [...]") and len(text) <= 306
     assert set(text[:-6].split(" ")) == {"palavra"}
+
+
+def test_opening_keeps_a_sentence_that_ends_just_past_the_limit(tmp_path):
+    sentence = ("palavra " * 38).strip() + ", e o presente."          # 318 characters
+    assert 300 < len(sentence) <= 360
+    assert opening(_note_with_body(tmp_path, sentence + " Outra frase."), limit=300) == sentence
+
+
+def test_opening_cuts_a_very_long_sentence_at_a_pause_not_mid_clause(tmp_path):
+    body = ("palavra " * 34).strip() + ", segunda parte da frase, " + ("resto " * 40).strip() + "."
+    text = opening(_note_with_body(tmp_path, body), limit=300)
+    assert text.endswith("segunda parte da frase [...]")
+    assert body.startswith(text[:-6])
+
+
+def test_footer_link_names_the_about_page(tmp_path):
+    root = make_root(tmp_path, about="## Sobre o autor\n\nUm parágrafo.\n")
+    out = tmp_path / "out"
+    build_site(root, out)
+    assert '<a href="/sobre/">sobre o autor</a>' in read(out / "index.html")

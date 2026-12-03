@@ -23,14 +23,18 @@ class BuildError(Exception):
 
 
 def opening(note: Note, limit: int = 300) -> str:
-    """The literal opening of the note: its first sentence, cut with ' [...]' if longer than limit."""
+    """The literal opening of the note: its first sentence, cut with ' [...]' if much longer than limit."""
     paragraphs = [block for block in re.split(r"\n\s*\n", note.body_md) if block.strip()]
     first = to_plain_text(paragraphs[0]) if paragraphs else ""
     match = SENTENCE_END.match(first)
     sentence = match.group(1) if match else first
-    if len(sentence) <= limit:
+    if len(sentence) <= limit + limit // 5:        # a sentence that ends just past the limit stays whole
         return sentence
-    return sentence[:limit].rsplit(" ", 1)[0] + " [...]"
+    head = sentence[:limit]
+    pause = max(head.rfind(mark) for mark in ",;:")
+    if pause > limit * 0.6:                         # cut at a pause of the sentence, not in the middle of a clause
+        return head[:pause] + " [...]"
+    return head.rsplit(" ", 1)[0] + " [...]"
 
 
 def _inline_markdown(text: str) -> Markup:
