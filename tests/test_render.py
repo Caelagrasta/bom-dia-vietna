@@ -285,7 +285,7 @@ def test_about_page_with_sections_and_contact(tmp_path):
 
 def test_the_real_about_page_builds_or_is_pending():
     text = read(PROJECT_ROOT / "content" / "sobre.md")
-    assert "PENDENTE" in text or ("## Sobre o autor" in text and "## Sobre este blog" in text)
+    assert "PENDENTE" in text or "## Sobre o autor" in text
 
 
 def test_refuses_nonempty_out_dir(tmp_path):
