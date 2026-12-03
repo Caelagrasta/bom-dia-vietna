@@ -118,8 +118,19 @@ def test_symbol_on_every_page(site):
     _, out = site
     for page in out.rglob("*.html"):
         tags = Tags(read(page))
-        assert any(a.get("src") == "/static/symbol.svg" for a in tags.all("img")), page
-        assert any(a.get("rel") == "icon" and a.get("href") == "/static/symbol.svg" for a in tags.all("link")), page
+        assert any(a.get("src") == "/static/symbol-small.svg" for a in tags.all("img")), page
+        assert any(a.get("rel") == "icon" and a.get("href") == "/static/symbol-small.svg"
+                   for a in tags.all("link")), page
+
+
+def test_small_symbol_is_the_approved_drawing_with_heavier_strokes():
+    import re
+    approved = read(PROJECT_ROOT / "static/symbol.svg")
+    small = read(PROJECT_ROOT / "static/symbol-small.svg")
+    shapes = re.compile(r'<path d="[^"]*"/>')
+    assert shapes.findall(small) == shapes.findall(approved)   # same strokes, same order, same geometry
+    assert len(shapes.findall(approved)) > 10
+    assert "stroke-width" in small and "stroke-width" not in approved
 
 
 def test_static_files_are_copied(site):
