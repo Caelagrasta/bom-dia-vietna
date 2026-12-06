@@ -6,6 +6,6 @@ Hoje a busca insiste em reavivá-lo. As condições e os temores são os da prop
 
 Isso, sem dúvida, irá aguçar nossas inteligências para nos dedicarmos à problemática interna e externa e à compreensão de problemas ideológicos, afastando agressividades e as más palavras. A proposta, no fundo, permanece a mesma: espancar dilemas e pessoas que se avolumam como monstros à nossa paz e alegria.
 
-Muitos foram os autores que iluminaram caminhos, mas um ou outro destaque pode representar modéstia que não seja falsa e homenagear, no citado, todo o vasto cabedal de leituras. Penso em Néstor García Canclini, que, já na primeira página da introdução de Cidadãos substituídos por algoritmos, afirma:
+Muitos foram os autores que iluminaram caminhos, mas um ou outro destaque pode representar modéstia que não seja falsa e homenagear, no citado, todo o vasto cabedal de leituras. Penso em Néstor García Canclini, que, já na primeira página da introdução de *Cidadãos substituídos por algoritmos*, afirma:
 
 "O espaço público se torna opaco e distante. A descidadanização se radicaliza, enquanto alguns setores se reinventam e ganham batalhas parciais pelos Direitos Humanos, pela igualdade de gênero, contra a destruição ecológica. Mas os usos neoliberais das tecnologias mantêm e aumentam as desigualdades crônicas do capitalismo."
