@@ -1,1 +1,11 @@
 ## Sobre este blog
+
+Bom dia, Vietnã foi para o ar, no Facebook, lá pelos idos de 2016. Era uma adaptação do filme homônimo, em que, no campo de batalha, um locutor espalhava pela via radiofônica comentários da própria guerra. A versão cabocla comentava, às vezes com certa aspereza, a política, o judiciário e o parlamento nacionais; resenhávamos livros, CDs, espetáculos e ganhávamos ou perdíamos parentes, amigos e conhecidos etc. Alinhados sob a mesma ótica de conversar, discutir e provocar, arrimávamo-nos à esperança de reencontrar aqueles velhos caminhos, amigos e conhecidos, que de alguma forma nos faziam felizes, e de deixar pra trás o conformismo e o desencanto. Sobreviveu durante bons e poucos anos, até que se espatifou no solo.
+
+Hoje a busca insiste em reavivá-lo. As condições e os temores são os da propagação do ódio e da mentira na política, no judiciário e no parlamento. E os propósitos: repelir a tentativa de dominação por certa "Catedral", na pretensão de domínio dos algoritmos por fascistas como Peter Thiel e sua Palantir; recuperar nossa convivência familiar e profissional sadia; retomar a dignidade e a coerência; e nos posicionarmos contra os ataques à autodeterminação dos povos e à própria soberania, numa necessária reação aos rugidos insensatos de um povo que ameaça de invasão o inteiro Continente.
+
+Isso, sem dúvida, irá aguçar nossas inteligências para nos dedicarmos à problemática interna e externa e à compreensão de problemas ideológicos, afastando agressividades e as más palavras. A proposta, no fundo, permanece a mesma: espancar dilemas e pessoas que se avolumam como monstros à nossa paz e alegria.
+
+Muitos foram os autores que iluminaram caminhos, mas um ou outro destaque pode representar modéstia que não seja falsa e homenagear, no citado, todo o vasto cabedal de leituras. Penso em Néstor García Canclini, que, já na primeira página da introdução de Cidadãos substituídos por algoritmos, afirma:
+
+"O espaço público se torna opaco e distante. A descidadanização se radicaliza, enquanto alguns setores se reinventam e ganham batalhas parciais pelos Direitos Humanos, pela igualdade de gênero, contra a destruição ecológica. Mas os usos neoliberais das tecnologias mantêm e aumentam as desigualdades crônicas do capitalismo."
