@@ -192,6 +192,45 @@ a {
   margin: .8rem 0 0;
 }
 
+/* notes by e-mail */
+.subscribe {
+  margin-top: 2.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--rule);
+}
+.subscribe .label {
+  display: block;
+}
+.subscribe-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+.subscribe input[type="email"] {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: .4rem .6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+.subscribe button {
+  padding: .4rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.subscribe p {
+  margin: .5rem 0 0;
+  font-size: .8rem;
+  color: var(--muted);
+}
+
 /* who did what */
 .colophon {
   margin-top: 3rem;

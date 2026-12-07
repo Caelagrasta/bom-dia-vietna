@@ -1,0 +1,11 @@
+{% if cfg.buttondown %}
+    <form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ cfg.buttondown }}" method="post">
+      <label class="label" for="subscribe-email">Receba as notas por e-mail</label>
+      <div class="subscribe-row">
+        <input id="subscribe-email" type="email" name="email" placeholder="seu e-mail" autocomplete="email" required>
+        <input type="hidden" name="embed" value="1">
+        <button type="submit">inscrever</button>
+      </div>
+      <p>Para sair, basta um clique em qualquer mensagem.</p>
+    </form>
+{% endif %}

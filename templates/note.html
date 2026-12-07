@@ -17,4 +17,5 @@
       <span><a href="/notas/">todas as notas</a></span>
       <span>{% if following %}<a href="{{ following.url_path }}" rel="next">nota seguinte →</a>{% endif %}</span>
     </nav>
+{% include "_subscribe.html" %}
 {% endblock %}

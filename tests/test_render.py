@@ -448,3 +448,33 @@ def test_share_image_address_changes_when_the_drawing_changes(tmp_path):
 ])
 def test_opening_does_not_stop_at_abbreviations_or_initials(tmp_path, body, expected):
     assert opening(_note_with_body(tmp_path, body)) == expected
+
+
+def _build_with_buttondown(tmp_path, username):
+    root = make_root(tmp_path)
+    three_notes(root)
+    lines = [line for line in read(root / "site.toml").splitlines() if not line.startswith("buttondown")]
+    if username is not None:
+        lines.append(f'buttondown = "{username}"')
+    (root / "site.toml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    build_site(root, tmp_path / "out")
+    return tmp_path / "out"
+
+
+def test_subscribe_form_on_home_and_notes(tmp_path):
+    out = _build_with_buttondown(tmp_path, "conta")
+    for page in ("index.html", NOTE_0, NOTE_1, NOTE_2):
+        tags = Tags(read(out / page))
+        [form] = tags.all("form")
+        assert form["action"] == "https://buttondown.com/api/emails/embed-subscribe/conta"
+        assert form["method"] == "post"
+        [email] = [a for a in tags.all("input") if a.get("name") == "email"]
+        assert email["type"] == "email" and "required" in email
+        assert any(a.get("for") == email["id"] for a in tags.all("label"))
+    assert "<form" not in read(out / "notas/index.html")
+
+
+@pytest.mark.parametrize("username", [None, ""])
+def test_no_subscribe_form_without_account(tmp_path, username):
+    out = _build_with_buttondown(tmp_path, username)
+    assert all("<form" not in read(page) for page in out.rglob("*.html"))

@@ -18,6 +18,7 @@ class SiteConfig:
     base_url: str
     home_previous_count: int
     colophon: str
+    buttondown: str = ""   # Buttondown username; empty hides the subscribe form
 
 
 def load_config(root: Path) -> SiteConfig:
@@ -31,4 +32,5 @@ def load_config(root: Path) -> SiteConfig:
         base_url=data["base_url"].rstrip("/"),
         home_previous_count=int(data["home_previous_count"]),
         colophon=data["colophon"],
+        buttondown=data.get("buttondown", ""),
     )
