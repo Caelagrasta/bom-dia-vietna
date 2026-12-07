@@ -8,6 +8,9 @@ works:
 - kind: article
   reference: 'PRZEWORSKI, Adam. A social-democracia como um fenômeno histórico. In: *Capitalismo e social-democracia*. São Paulo: Companhia das Letras, 1989. p. 19-65.'
   url: https://www.scielo.br/j/ln/a/Nx9XGyKzZTphpQGNHtz6nJS/
+- kind: article
+  reference: ESPING-ANDERSEN, Gosta. As três economias políticas do welfare state. *Lua Nova*, n. 24, set. 1991. p. 85-116.
+  url: https://www.scielo.br/j/ln/a/99DPRg4vVqLrQ4XbpBRHc5H/
 ---
 Prosseguindo na leitura do ensaio de Adam Przeworski, há que se admitir que a democracia, tendo à frente a social-democracia (no caso, as esquerdas), traz até hoje em si mesma o germe do golpe e do retorno à direita, ou de seu fantasma, o da "extrema direita".
 
