@@ -38,7 +38,8 @@ class BuildError(Exception):
 
 def opening(note: Note, limit: int = 300) -> str:
     """The literal opening of the note: its first sentence, cut with ' [...]' if much longer than limit."""
-    paragraphs = [block for block in re.split(r"\n\s*\n", note.body_md) if block.strip()]
+    paragraphs = [block for block in re.split(r"\n\s*\n", note.body_md)
+                  if block.strip() and not block.lstrip().startswith('<p class="dedication"')]
     first = to_plain_text(paragraphs[0]) if paragraphs else ""
     sentence = first_sentence(first)
     if len(sentence) <= limit + limit // 5:        # a sentence that ends just past the limit stays whole
@@ -119,6 +120,9 @@ def build_site(root: Path, out_dir: Path) -> None:
         _write(out_dir, note.url_path.strip("/") + "/index.html", html)
         with open(out_dir / note.url_path.strip("/") / "og.png", "xb") as f:
             og_card(note, cfg, root / "static" / "fonts").save(f, "PNG", optimize=True)
+        for photo in sorted(note.source_dir.glob("*.jpg")):
+            with open(out_dir / note.url_path.strip("/") / photo.name, "xb") as f:
+                f.write(photo.read_bytes())
         for work in note.works:
             if work.cover:
                 target = out_dir / note.url_path.strip("/") / work.cover.name

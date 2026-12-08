@@ -248,3 +248,40 @@ a {
   .mast-symbol { width: 4.2rem; }
   .row-date { flex-basis: 6.6rem; }
 }
+
+/* photos that close a note: side by side, stacked on the phone */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+  margin-top: 1.6rem;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 30rem) {
+  .photos { grid-template-columns: 1fr; }
+}
+
+/* a dedication, between the title and the text */
+.note-body p.dedication {
+  margin: 0 0 1.6rem auto;
+  white-space: nowrap;
+  text-align: right;
+  font-style: italic;
+  font-size: .72em;
+  line-height: 1.5;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+@media (max-width: 36rem) {
+  .note-body p.dedication { white-space: normal; text-wrap: balance; }
+}
+
+/* a mention of the blog, in the letters of the masthead */
+.note-body .blog-name {
+  font-family: var(--head);
+  font-size: .95rem;
+}

@@ -1,5 +1,6 @@
 """Writes feed.xml (RSS 2.0) with the most recent notes, each one whole."""
 
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, time, timedelta, timezone
 from email.utils import format_datetime
@@ -17,7 +18,9 @@ SAO_PAULO = timezone(timedelta(hours=-3))
 
 
 def _item_html(view: dict, cfg: SiteConfig) -> str:
-    parts = [str(view["body"])]
+    # feed readers have no site to resolve a root address against
+    body = re.sub(r'\b(src|href)="/(?!/)', lambda m: f'{m[1]}="{cfg.base_url}/', str(view["body"]))
+    parts = [body]
     for work in view["works"]:
         line = f"OBRA LIDA: {work['reference']}"
         if work["url"]:

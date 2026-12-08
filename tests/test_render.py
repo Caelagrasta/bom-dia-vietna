@@ -478,3 +478,20 @@ def test_subscribe_form_on_home_and_notes(tmp_path):
 def test_no_subscribe_form_without_account(tmp_path, username):
     out = _build_with_buttondown(tmp_path, username)
     assert all("<form" not in read(page) for page in out.rglob("*.html"))
+
+
+def test_note_photos_are_copied_and_the_dedication_is_not_the_opening(tmp_path):
+    root = make_root(tmp_path)
+    body = ('<p class="dedication">Ao amigo</p>\n\nPrimeira frase. Segunda.\n\n'
+            '<div class="photos">\n<img src="/2026/12/08/com-foto/mar.jpg" alt="Mar">\n</div>')
+    make_note(root / "notes", date="2026-12-08", slug="com-foto", body=body, excerpt="Primeira frase.",
+              files=("mar.jpg",))
+    out = tmp_path / "out"
+    build_site(root, out)
+    assert (out / "2026/12/08/com-foto/mar.jpg").read_bytes() == b"fake image"
+    page = read(out / "2026/12/08/com-foto/index.html")
+    assert Tags(page).meta("og:description") == "Primeira frase."
+    assert 'class="dedication"' in page
+    feed = read(out / "feed.xml")
+    assert "https://bomdiavietna.blog.br/2026/12/08/com-foto/mar.jpg" in feed
+    assert 'src="/2026' not in feed
