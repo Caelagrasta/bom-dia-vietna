@@ -25,3 +25,5 @@ Eis o momento e sua paz.
 <img src="/2026/12/08/ocio-com-dignidade/nuvem.jpg" width="900" height="1350" alt="Fim de tarde na praia: nuvem escura com bordas de fogo sobre o mar e a faixa de areia.">
 <img src="/2026/12/08/ocio-com-dignidade/neblina.jpg" width="900" height="1350" alt="Névoa da maresia sobre a praia, com prédios e montanha ao fundo, sob nuvens cinzentas.">
 </div>
+
+<p class="photo-credit">Fotos: Caetano Lagrasta</p>
