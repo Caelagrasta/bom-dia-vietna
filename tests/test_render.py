@@ -495,3 +495,14 @@ def test_note_photos_are_copied_and_the_dedication_is_not_the_opening(tmp_path):
     feed = read(out / "feed.xml")
     assert "https://bomdiavietna.blog.br/2026/12/08/com-foto/mar.jpg" in feed
     assert 'src="/2026' not in feed
+
+
+def test_link_previews_are_numbered_in_order_of_the_notes(tmp_path):
+    root = make_root(tmp_path)
+    make_note(root / "notes", date="2026-12-07", slug="primeira")
+    make_note(root / "notes", date="2026-12-08", slug="segunda")
+    out = tmp_path / "out"
+    build_site(root, out)
+    first = (out / "2026/12/07/primeira/og.png").read_bytes()
+    second = (out / "2026/12/08/segunda/og.png").read_bytes()
+    assert first != second

@@ -157,8 +157,8 @@ def instagram_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
     return image
 
 
-def site_card(cfg: SiteConfig, fonts_dir: Path, size: tuple[int, int]) -> Image.Image:
-    """Only the symbol and the site name, centred: the image that goes with every note."""
+def site_card(cfg: SiteConfig, fonts_dir: Path, size: tuple[int, int], number: int | None = None) -> Image.Image:
+    """The symbol, the site name and, when given, the number of the note, centred."""
     width, height = size
     unit = min(width, height)                  # everything stays inside the middle square
     image = Image.new("RGB", size, PAPER)
@@ -166,12 +166,17 @@ def site_card(cfg: SiteConfig, fonts_dir: Path, size: tuple[int, int]) -> Image.
     symbol = symbol_image(Path(fonts_dir).parent / "symbol.svg", round(unit * 0.54))
     text_size, gap = round(unit * 0.095), round(unit * 0.09)
     font = _font(fonts_dir, HEAD_FONT, text_size)
-    top = (height - (symbol.height + gap + text_size)) // 2
+    number_size, number_gap = (round(unit * 0.07), round(unit * 0.06)) if number else (0, 0)
+    top = (height - (symbol.height + gap + text_size + number_gap + number_size)) // 2
     image.paste(symbol, ((width - symbol.width) // 2, top), symbol)
-    draw.text((width / 2, top + symbol.height + gap + text_size), cfg.title.upper(), font=font, fill=INK, anchor="ms")
+    baseline = top + symbol.height + gap + text_size
+    draw.text((width / 2, baseline), cfg.title.upper(), font=font, fill=INK, anchor="ms")
+    if number:
+        draw.text((width / 2, baseline + number_gap + number_size), f"nº {number}",
+                  font=_font(fonts_dir, HEAD_FONT, number_size), fill=DATE_RED, anchor="ms")
     return image
 
 
-def og_card(note: Note, cfg: SiteConfig, fonts_dir: Path) -> Image.Image:
+def og_card(note: Note, cfg: SiteConfig, fonts_dir: Path, number: int | None = None) -> Image.Image:
     """Link preview (wide; chat apps crop it to the middle square)."""
-    return site_card(cfg, fonts_dir, (1200, 630))
+    return site_card(cfg, fonts_dir, (1200, 630), number)

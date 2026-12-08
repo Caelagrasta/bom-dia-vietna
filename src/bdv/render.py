@@ -119,7 +119,7 @@ def build_site(root: Path, out_dir: Path) -> None:
             following=views[i + 1] if i + 1 < len(views) else None)
         _write(out_dir, note.url_path.strip("/") + "/index.html", html)
         with open(out_dir / note.url_path.strip("/") / "og.png", "xb") as f:
-            og_card(note, cfg, root / "static" / "fonts").save(f, "PNG", optimize=True)
+            og_card(note, cfg, root / "static" / "fonts", number=i + 1).save(f, "PNG", optimize=True)
         for photo in sorted(note.source_dir.glob("*.jpg")):
             with open(out_dir / note.url_path.strip("/") / photo.name, "xb") as f:
                 f.write(photo.read_bytes())

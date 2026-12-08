@@ -180,3 +180,8 @@ def test_site_card_has_only_the_symbol_and_the_site_name_centred(cfg):
     left = count_near(card, INK, (200, 0, 540, 1080), tolerance=10)
     right = count_near(card, INK, (540, 0, 880, 1080), tolerance=10)
     assert left > 300 and abs(left - right) < 0.35 * max(left, right)
+
+
+def test_site_card_carries_the_number_of_the_note(cfg):
+    plain, one, two = (site_card(cfg, FONTS, (1200, 630), number).tobytes() for number in (None, 1, 2))
+    assert len({plain, one, two}) == 3

@@ -49,10 +49,11 @@ def _doubts(root: Path, args) -> None:
 
 
 def _pieces(root: Path, args) -> None:
-    notes = {note.source_dir.name: note for note in load_notes(root / "notes")}
+    notes = {note.source_dir.name: note for note in load_notes(root / "notes")}   # oldest first
     if args.note not in notes:
         raise NoteError(f"no note folder named {args.note}; existing: {', '.join(sorted(notes)) or 'none'}")
     note, cfg = notes[args.note], load_config(root)
+    number = list(notes).index(args.note) + 1
     try:
         card = instagram_card(note, cfg, root / "static" / "fonts")   # the optional piece: it may not fit
         refusal = None
@@ -60,7 +61,7 @@ def _pieces(root: Path, args) -> None:
         card, refusal = None, error
     out = fresh_dir(root / "divulgacao" / args.note)
     with open(out / "capa-de-divulgacao.png", "xb") as f:
-        site_card(cfg, root / "static" / "fonts", (1080, 1080)).save(f, "PNG", optimize=True)
+        site_card(cfg, root / "static" / "fonts", (1080, 1080), number).save(f, "PNG", optimize=True)
     if card is not None:
         with open(out / "imagem-com-trecho.png", "xb") as f:
             card.save(f, "PNG", optimize=True)
