@@ -290,6 +290,6 @@ a {
 .note-body p.photo-credit {
   margin: .4rem 0 0;
   text-align: right;
-  font-size: .72em;
+  font-size: .5em;
   color: var(--muted);
 }
