@@ -5,9 +5,11 @@ title: Nos deixem em paz
 slug: nos-deixem-em-paz
 excerpt: 'As perguntas são as mesmas: quem decide o que permanece legível, para quem e em que condições?'
 ---
-Tudo começa quando soube que as big techs e a IA estavam comprando livros para destruí-los ou deles se apoderarem para deter o uso exclusivo, como se proprietários da obra fossem, com desprezo aos direitos de seus autores. Susto, espanto e mais o resto do nojo que acompanhava a notícia, com a primeira impressão: o nazifascismo está de volta.
+Tudo começa quando soube que as big techs e a IA estavam comprando livros para destruí-los ou deles se apoderarem para deter o uso exclusivo, como se proprietários da obra fossem, com desprezo aos direitos de seus autores. Susto, espanto e o que restou do nojo que acompanhou a notícia, com a primeira impressão: o nazifascismo está de volta.
 
-Pesquisa realizada em 8 de dezembro pelo Claude, a IA da Anthropic, levantou quatro hipóteses, todas evidentemente ligadas entre si e ao desprezo da Cultura; assim temos, primeiro, o poder (censura e propaganda), que considero pueril; em segundo, a guerra (alvo militar ou saque), que está, sim, à base de tudo; o descaso (preservação), cujo exemplo entendo irrelevante para esta hipótese; e, a partir de 2024, a indústria da IA, ao comprar milhões de exemplares que digitaliza, recorta e descarta o papel, aos picadinhos. Acrescento, então, uma quinta: o apagamento, que torna povos inteiros e Continentes invisíveis, como se não tivessem história.
+A notícia que inspirou estas linhas, publicada pela Revista Opera, é “[Livros não se matam: a guerra secreta dos leitores contra a ditadura argentina](https://revistaopera.operamundi.uol.com.br/2026/12/07/livros-nao-se-matam-a-guerra-secreta-dos-leitores-contra-a-ditadura-argentina/)”, de Judith Gociol: a partir de 1976, a ditadura impôs um plano sistemático de repressão à cultura, que perseguia autores, editores, livreiros, bibliotecários e leitores; estes resistiram em silêncio, enterrando bibliotecas nos quintais, erguendo paredes falsas (numa livraria da Avenida Corrientes esconderam-se 235 mil exemplares), forrando capas e copiando textos à mão, enquanto a Justiça mandava queimar um milhão e meio de exemplares do Centro Editor de América Latina. Décadas depois, filhos e netos desenterram o que a terra não consumiu; e a lição é evidente: livros não se matam.
+
+Pesquisa realizada em 8 de dezembro, a meu pedido, pelo Claude, a IA da Anthropic, levantou quatro hipóteses, todas evidentemente ligadas entre si e ao desprezo da Cultura; assim temos, primeiro, o poder (censura e propaganda), que considero pueril; em segundo, a guerra (alvo militar ou saque), que está, sim, à base de tudo; o descaso (preservação), cujo exemplo entendo irrelevante para esta hipótese; e, a partir de 2024, a indústria da IA, ao comprar milhões de exemplares que digitaliza, recorta e descarta o papel, aos picadinhos. Acrescento, então, uma quinta: o apagamento, que torna povos inteiros e Continentes invisíveis, como se não tivessem história.
 
 Este levantamento baseou-se em 17 episódios – de 213 a.C., quando um imperador chinês mandou queimar os livros que permitissem comparar o seu reinado com o passado, aos dias que correm, em que a empresa tranca o texto num acervo só seu. As perguntas são as mesmas: quem decide o que permanece legível, para quem e em que condições? Os links dos episódios aqui tratados constam ao fim do texto e deles podem ser extraídos os fatos, número de exemplares, motivação e datas aproximadas.
 
@@ -29,6 +31,10 @@ Por fim, neste começo, **que nos deixem em paz**, quando fazemos publicação d
 
 <div class="bibliography">
 <h2>Bibliografia da pesquisa</h2>
+<p><strong>A notícia que inspirou a nota</strong></p>
+<ul>
+<li><a href="https://revistaopera.operamundi.uol.com.br/2026/12/07/livros-nao-se-matam-a-guerra-secreta-dos-leitores-contra-a-ditadura-argentina/">Livros não se matam: a guerra secreta dos leitores contra a ditadura argentina, de Judith Gociol (Revista Opera, 7/12/2026)</a></li>
+</ul>
 <p><strong>China, 213 a.C.</strong></p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Burning_of_books_and_burying_of_scholars">Burning of books and burying of scholars (Wikipedia)</a></li>
