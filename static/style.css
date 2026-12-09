@@ -293,3 +293,16 @@ a {
   font-size: .5em;
   color: var(--muted);
 }
+
+/* the sources of a note, in very small letters at its end */
+.note-body .bibliography {
+  margin-top: 2rem;
+  padding-top: .8rem;
+  border-top: 1px dashed var(--rule);
+  font-size: .6rem;
+  line-height: 1.45;
+  color: #444444;
+}
+.note-body .bibliography h2 { margin: 0 0 .5rem; font-size: .75rem; }
+.note-body .bibliography p { margin: .5rem 0 0; text-align: left; }
+.note-body .bibliography ul { margin: 0; padding-left: 1.2rem; }
