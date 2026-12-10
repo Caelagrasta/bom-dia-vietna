@@ -115,6 +115,14 @@ def test_colophon_on_every_page(site):
         assert COLOPHON in read(page)
 
 
+def test_work_schedule_notice_on_every_page(site):
+    _, out = site
+    notice = ("Este programa trabalha na escala 5x2 e está sujeito a "
+              "variações de temperatura e pressão.")
+    for page in out.rglob("*.html"):
+        assert notice in read(page), page
+
+
 def test_symbol_on_every_page(site):
     _, out = site
     for page in out.rglob("*.html"):
