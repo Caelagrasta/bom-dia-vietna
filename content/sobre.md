@@ -1,8 +1,8 @@
 ## Sobre o autor
 
-Caetano Lagrasta Neto é desembargador aposentado do Tribunal de Justiça de São Paulo, pós-graduado em Sociologia, Política e História pelo Instituto Conhecimento Liberta e FESPSP e Master Internacional em Teoria Critica della Società (Università degli Studi di Milano-Bicocca, em parceria com o Instituto Conhecimento Liberta).
+Caetano Lagrasta Neto é desembargador aposentado do Tribunal de Justiça de São Paulo, graduado em Direito pela Universidade de São Paulo (USP), pós-graduado em Sociologia, Política e História pelo Instituto Conhecimento Liberta e FESPSP e Master Internacional em Teoria Critica della Società (Università degli Studi di Milano-Bicocca, em parceria com o Instituto Conhecimento Liberta).
 
-Exerceu a Magistratura de 1975 a 2013, jubilado aos 70 anos. É autor e co-autor de pensamentos e Dicionário jurídicos.
+Exerceu a Magistratura de 1975 a 2013. É autor e co-autor de pensamentos e Dicionário jurídicos.
 
 Na literatura, publicou poemas, contos e romance. Ocupa a Cadeira Graciliano Ramos, da Academia de Letras das Arcadas, e trabalhou como corroteirista, ator, autor de comentário musical em longa e curtas-metragens, além do ensaio fotográfico Desmedida Segurança, sobre Casas de Custódia e Medida de Segurança.
 
