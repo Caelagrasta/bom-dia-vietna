@@ -5,4 +5,4 @@ signature = "Caetano Lagrasta"
 base_url = "https://bomdiavietna.blog.br"
 home_previous_count = 10
 buttondown = "bomdiavietna"   # usuário do Buttondown; vazio esconde o campo de inscrição
-colophon = "Notas pensadas e escritas à mão por Caetano Lagrasta. Estrutura do site: Claude (Anthropic)."
+colophon = "Notas pensadas, escritas e fotografadas por Caetano Lagrasta. Estrutura do site: Claude (Anthropic)."

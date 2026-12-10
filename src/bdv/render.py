@@ -32,6 +32,14 @@ def first_sentence(text: str) -> str:
     return text
 
 
+SERIES_PREFIX = re.compile(r"^\s*Provoca[çc][ãa]o reflexiva\s+n[º°o.]*\s*\d+\s*[-–—:]\s*", re.I)
+
+
+def short_title(title: str) -> str:
+    """The title without the series prefix ('Provocação reflexiva nº 1 - Cultura' -> 'Cultura')."""
+    return SERIES_PREFIX.sub("", title) or title
+
+
 class BuildError(Exception):
     """The site could not be built."""
 
@@ -59,6 +67,7 @@ def _inline_markdown(text: str) -> Markup:
 def note_view(note: Note, cfg: SiteConfig) -> dict:
     return {
         "title": note.title,
+        "short_title": short_title(note.title),
         "date": notebook_date(note.date),
         "url_path": note.url_path,
         "url": cfg.base_url + note.url_path,

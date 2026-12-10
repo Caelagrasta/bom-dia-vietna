@@ -20,7 +20,7 @@ def test_load_config(tmp_path):
 def test_colophon_states_who_did_what(tmp_path):
     shutil.copy(PROJECT_ROOT / "site.toml", tmp_path / "site.toml")
     assert load_config(tmp_path).colophon == (
-        "Notas pensadas e escritas à mão por Caetano Lagrasta. "
+        "Notas pensadas, escritas e fotografadas por Caetano Lagrasta. "
         "Estrutura do site: Claude (Anthropic)."
     )
 

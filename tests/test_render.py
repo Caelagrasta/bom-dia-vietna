@@ -9,7 +9,7 @@ from bdv.render import BuildError, build_site, opening
 from conftest import make_note
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-COLOPHON = "Notas pensadas e escritas à mão por Caetano Lagrasta. Estrutura do site: Claude (Anthropic)."
+COLOPHON = "Notas pensadas, escritas e fotografadas por Caetano Lagrasta. Estrutura do site: Claude (Anthropic)."
 NOTE_1 = "2026/12/01/nem-tudo-era-italiano/index.html"
 NOTE_2 = "2026/12/02/a-social-democracia/index.html"
 NOTE_0 = "2026/11/30/nota-antiga/index.html"
@@ -84,7 +84,7 @@ def test_home_shows_latest_note_whole(site):
     assert "BOM DIA, VIETNÃ" in html and "notas de Caetano Lagrasta" in html
     assert "2/XII/2026" in html and "A social-democracia" in html
     assert "Última frase da nota dois." in html
-    assert "Notas anteriores" in html and 'href="/notas/"' in html
+    assert "Provocações reflexivas anteriores" in html and 'href="/notas/"' in html
 
 
 def test_home_lists_previous_notes_newest_first(site):
@@ -514,3 +514,23 @@ def test_link_previews_are_numbered_in_order_of_the_notes(tmp_path):
     first = (out / "2026/12/07/primeira/og.png").read_bytes()
     second = (out / "2026/12/08/segunda/og.png").read_bytes()
     assert first != second
+
+
+def test_short_title_drops_the_series_prefix():
+    from bdv.render import short_title
+    assert short_title("Provocação reflexiva nº 1 - Cultura") == "Cultura"
+    assert short_title("Provocação reflexiva nº 12 – Ócio") == "Ócio"
+    assert short_title("No meu tempo…") == "No meu tempo…"
+
+
+def test_earlier_list_shows_only_the_short_title(tmp_path):
+    root = make_root(tmp_path)
+    three_notes(root)
+    make_note(root / "notes", date="2026-11-29", slug="cultura", title="Provocação reflexiva nº 1 - Cultura",
+              body="Texto da cultura.", excerpt="Texto da cultura.")
+    out = tmp_path / "out"
+    build_site(root, out)
+    html = read(out / "index.html")
+    assert '<a href="/2026/11/29/cultura/">Cultura</a>' in html
+    assert "Provocação reflexiva nº 1" not in html.split('class="earlier"')[1]
+    assert "Provocação reflexiva nº 1 - Cultura" in read(out / "2026/11/29/cultura/index.html")
