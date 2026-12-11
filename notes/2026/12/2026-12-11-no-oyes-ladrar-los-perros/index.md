@@ -24,7 +24,7 @@ Assim, cada um a seu modo foi fiel, e aprendemos bem mais do que lembrei acima. 
 Hoje consigo entender melhor os personagens de Rulfo, não pelos cães que eles nunca ouviram juntos, mas pela mensagem que esses cães poderiam ter transmitido àquele velho pai, que carregava o corpo ferido de um filho agonizante, enveredado pela má vida, e insistia para que o moribundo ouvisse, ao menos, o ladrar dos cães, na esperança de que os dois se deparassem com o milagre de uma cura.
 
 <div class="photos" style="grid-template-columns: 1fr">
-<img src="/2026/12/11/no-oyes-ladrar-los-perros/caes.jpg" width="1445" height="1088" alt="Desenho colorido de seis cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um shih tzu e uma chihuahua.">
+<img src="/2026/12/11/no-oyes-ladrar-los-perros/sete-caes.jpg" width="1448" height="1086" alt="Desenho colorido de sete cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um cocker spaniel, um shih tzu e uma chihuahua.">
 </div>
 
 <p class="photo-credit">Ilustração produzida com inteligência artificial generativa (ChatGPT, OpenAI), sob direção artística de Adriana Aneli.</p>
