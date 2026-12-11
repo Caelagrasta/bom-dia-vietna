@@ -26,7 +26,7 @@ Hoje consigo entender melhor os personagens de Rulfo, não pelos cães que eles 
 <p style="margin-top: 5em">Mas, a vida continua e, hoje, entrei com pés e patinhas, junto com meu neto Onyx, em seu primeiro banho de mar, sob o olhar atento da Frida.</p>
 
 <div class="photos" style="grid-template-columns: 1fr">
-<img src="/2026/12/11/no-oyes-ladrar-los-perros/sete-caes.jpg" width="1448" height="1086" alt="Desenho colorido de sete cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um cocker spaniel, um shih tzu e uma chihuahua.">
+<img src="/2026/12/11/no-oyes-ladrar-los-perros/sete-caes-2.jpg" width="1448" height="1086" alt="Desenho colorido de sete cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um cocker spaniel, um shih tzu e uma chihuahua.">
 </div>
 
 <p class="photo-credit">Ilustração produzida com inteligência artificial generativa (ChatGPT, OpenAI), sob direção artística de Adriana Aneli.</p>
