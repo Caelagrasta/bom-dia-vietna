@@ -26,3 +26,5 @@ Hoje consigo entender melhor os personagens de Rulfo, não pelos cães que eles 
 <div class="photos" style="grid-template-columns: 1fr">
 <img src="/2026/12/11/no-oyes-ladrar-los-perros/caes.jpg" width="1445" height="1088" alt="Desenho colorido de seis cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um shih tzu e uma chihuahua.">
 </div>
+
+<p class="photo-credit">Ilustração produzida com inteligência artificial generativa (ChatGPT, OpenAI), sob direção artística de Adriana Aneli.</p>
