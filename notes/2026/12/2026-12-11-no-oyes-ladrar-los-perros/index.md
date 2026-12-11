@@ -23,7 +23,7 @@ Assim, cada um a seu modo foi fiel, e aprendemos bem mais do que lembrei acima. 
 
 Hoje consigo entender melhor os personagens de Rulfo, não pelos cães que eles nunca ouviram juntos, mas pela mensagem que esses cães poderiam ter transmitido àquele velho pai, que carregava o corpo ferido de um filho agonizante, enveredado pela má vida, e insistia para que o moribundo ouvisse, ao menos, o ladrar dos cães, na esperança de que os dois se deparassem com o milagre de uma cura.
 
-<p style="margin-top: 5em">Mas, a vida continua e, hoje, entrei com pés e patinhas, junto com meu neto Onyx, em seu primeiro banho de mar, sob o olhar atento da Frida.</p>
+Mas, a vida continua e, hoje, entrei com pés e patinhas, junto com meu neto Onyx, em seu primeiro banho de mar, sob o olhar atento da Frida.
 
 <div class="photos" style="grid-template-columns: 1fr">
 <img src="/2026/12/11/no-oyes-ladrar-los-perros/sete-caes-2.jpg" width="1448" height="1086" alt="Desenho colorido de sete cachorros brincando num jardim: um vira-lata, um basset, dois poodles, um cocker spaniel, um shih tzu e uma chihuahua.">
