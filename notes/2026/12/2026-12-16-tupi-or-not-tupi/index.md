@@ -9,7 +9,7 @@ music:
   artist: Chico César
   url: https://www.youtube.com/watch?v=RhJvDu8fmsQ
 ---
-Nos idos de 1928, Oswald de Andrade assustou a burguesia paulistana com [essa frase genial](https://digital.bbm.usp.br/handle/bbm/7064) que, creio, poucos encarnaram além de Mário de Andrade e sua mais bela criação: [*Macunaíma*](https://www.companhiadasletras.com.br/livro/9788582850411/macunaima), aquele herói sem nenhum caráter, num esparramo de lembranças, linguajar e costumes, sem omitir deliciosas safadezas.
+Nos idos de 1928, Oswald de Andrade assustou a burguesia paulistana com [essa frase genial](https://pib.socioambiental.org/files/manifesto_antropofago.pdf) que, creio, poucos encarnaram além de Mário de Andrade e sua mais bela criação: [*Macunaíma*](https://www.companhiadasletras.com.br/livro/9788582850411/macunaima), aquele herói sem nenhum caráter, num esparramo de lembranças, linguajar e costumes, sem omitir deliciosas safadezas.
 
 Essa aproximação com os naturais da terra ia de vento em popa, com as missões jesuíticas e nossos heroicos bandeirantes; só mais tarde, muito mais tarde, começamos a compreender por que os primeiros foram expulsos por Pombal e os segundos revelaram sua verdadeira intenção genocida e escravagista sob o pálio de “bandeiras”.
 
