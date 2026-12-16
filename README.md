@@ -40,6 +40,10 @@ Rodam nesta pasta, com `.venv\Scripts\python -m bdv <comando>`:
 | `doubts ARQUIVO` | Lista dúvidas de digitação de um `.docx` ou de uma nota. Só aponta; não corrige. |
 | `pieces AAAA-MM-DD-slug` | Grava a imagem e os textos de divulgação de uma nota. |
 
+## Música da nota
+
+O campo opcional `music` do `index.md` (`title`, `artist`, `url` de um vídeo do YouTube ou de uma faixa do Spotify) põe um tocador entre o título e o texto. Ele vem fechado e só carrega conteúdo do serviço de música quando o leitor o abre. O site continua sem script próprio.
+
 ## Corrigir uma nota já publicada
 
 A correção é manual, de propósito: nenhum comando reescreve uma nota.

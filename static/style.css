@@ -118,6 +118,58 @@ a {
   margin-top: .4rem;
 }
 
+/* the song to hear while reading: closed, it loads nothing from the music service */
+.music {
+  margin: 0 0 1.4rem;
+  padding: .6rem 0;
+  border-top: 1px dashed var(--rule);
+  border-bottom: 1px dashed var(--rule);
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.music summary {
+  cursor: pointer;
+  list-style: none;
+}
+.music summary::-webkit-details-marker {
+  display: none;
+}
+.music summary::after {
+  content: "[abrir]";
+  margin-left: .4rem;
+  color: var(--muted);
+}
+.music[open] summary::after {
+  content: "[fechar]";
+}
+.music-label {
+  display: block;
+  font-family: var(--head);
+  letter-spacing: .04em;
+}
+.music-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.music iframe {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin-top: .7rem;
+  border: 0;
+}
+.music iframe.youtube {
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+}
+.music iframe.spotify {
+  height: 152px;
+}
+.music-link {
+  display: inline-block;
+  margin-top: .4rem;
+}
+
 /* the work the note read */
 .work {
   display: flex;

@@ -9,7 +9,7 @@ DEFAULT_EXCERPT = "Primeira frase da nota."
 
 
 def make_note(notes_dir, *, folder=None, date="2026-12-01", order=1, title="Nota de teste",
-              slug="nota-de-teste", body=DEFAULT_BODY, excerpt=DEFAULT_EXCERPT, works=None,
+              slug="nota-de-teste", body=DEFAULT_BODY, excerpt=DEFAULT_EXCERPT, works=None, music=None,
               drop=(), files=()):
     """Write one note folder under notes_dir and return its path."""
     year, month, _ = date.split("-")
@@ -24,6 +24,8 @@ def make_note(notes_dir, *, folder=None, date="2026-12-01", order=1, title="Nota
     }
     if works is not None:
         meta["works"] = works
+    if music is not None:
+        meta["music"] = music
     for key in drop:
         del meta[key]
     front = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False)

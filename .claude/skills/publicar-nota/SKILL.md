@@ -66,6 +66,14 @@ Toda nota que se refere a um livro ou a um texto leva o bloco "obra lida" com li
 
 Formato de cada obra: `kind` (`book` ou `article`), `reference` (título em `*itálico*`), `url`, e `cover` (nome do arquivo da capa) quando houver.
 
+### 6-A. Música para ouvir enquanto lê
+
+O autor quer uma música por nota. Peça o link à operadora se ela não mandar; sem música, a nota sai sem o tocador.
+
+- **YouTube de preferência** (toca inteira sem conta); faixa do Spotify só se não houver no YouTube (quem não tem conta ouve uma prévia).
+- **Confira** título, intérprete e se o vídeo permite tocar em outros sites (`playableInEmbed`). Link de busca do Google não serve: ache o vídeo e confirme qual é a gravação.
+- Formato: `music={"title": "...", "artist": "...", "url": "..."}` em `create_note`. Na prévia local (127.0.0.1) o YouTube pode responder "Este vídeo não está disponível" mesmo quando o vídeo funciona no blog: depois de publicar, abra a nota no ar e confirme que toca.
+
 ### 7. Ordem no dia
 
 `order: 1`, ou o número seguinte se já houver nota com a mesma data.
@@ -80,7 +88,8 @@ from pathlib import Path
 from bdv.importer import create_note
 
 create_note(Path("."), note_date=date(2026, 12, 1), order=1, title="...", slug="...",
-            body_md=body, excerpt="...", works=[...], cover_files=[Path("...")])
+            body_md=body, excerpt="...", works=[...], cover_files=[Path("...")],
+            music={"title": "...", "artist": "...", "url": "..."})
 ```
 
 Antes de copiar a capa, olhe a imagem: só entra o que é público (a capa do livro), nunca foto com dado pessoal. O `.docx` e os PDFs **não** entram no repositório.

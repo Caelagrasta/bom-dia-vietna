@@ -21,6 +21,10 @@ def _item_html(view: dict, cfg: SiteConfig) -> str:
     # feed readers have no site to resolve a root address against
     body = re.sub(r'\b(src|href)="/(?!/)', lambda m: f'{m[1]}="{cfg.base_url}/', str(view["body"]))
     parts = [body]
+    if view["music"]:
+        music = view["music"]
+        parts.insert(0, f'<p>PARA OUVIR ENQUANTO LÊ: <a href="{escape(music.url)}">'
+                        f'{escape(music.title)}, {escape(music.artist)}</a></p>')
     for work in view["works"]:
         line = f"OBRA LIDA: {work['reference']}"
         if work["url"]:

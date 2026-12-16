@@ -11,6 +11,10 @@ import yaml
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 WORK_KINDS = {"book": "comprar o livro", "article": "ler o texto"}
+YOUTUBE_LINK = re.compile(
+    r"^https://(?:(?:www\.|m\.|music\.)?youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|embed/)|youtu\.be/)"
+    r"([\w-]{11})(?![\w-])", re.ASCII)
+SPOTIFY_LINK = re.compile(r"^https://open\.spotify\.com/(?:intl-[a-z]+/)?track/([A-Za-z0-9]{22})(?![A-Za-z0-9])")
 REQUIRED_FIELDS = ("date", "order", "title", "slug", "excerpt")
 
 
@@ -32,6 +36,27 @@ class Work:
 
 
 @dataclass(frozen=True)
+class Music:
+    """The song to hear while reading. Only the code of the song is kept, never the tracking in the pasted link."""
+    title: str
+    artist: str
+    service: str
+    code: str
+
+    @property
+    def url(self) -> str:
+        if self.service == "YouTube":
+            return f"https://www.youtube.com/watch?v={self.code}"
+        return f"https://open.spotify.com/track/{self.code}"
+
+    @property
+    def embed_url(self) -> str:
+        if self.service == "YouTube":
+            return f"https://www.youtube-nocookie.com/embed/{self.code}"
+        return f"https://open.spotify.com/embed/track/{self.code}"
+
+
+@dataclass(frozen=True)
 class Note:
     date: date
     order: int
@@ -41,6 +66,7 @@ class Note:
     works: list[Work]
     body_md: str
     source_dir: Path = field(compare=False)
+    music: Music | None = None
 
     @property
     def url_path(self) -> str:
@@ -122,6 +148,21 @@ def _parse_work(note_dir: Path, raw) -> Work:
                 link_unavailable=link_unavailable)
 
 
+def parse_music(raw) -> Music:
+    """Raises ValueError, with the reason, if the song is malformed."""
+    if not isinstance(raw, dict):
+        raise ValueError("music must be a mapping")
+    for name in ("title", "artist", "url"):
+        if not isinstance(raw.get(name), str) or not raw[name].strip():
+            raise ValueError(f"music is missing its {name}")
+    for service, pattern in (("YouTube", YOUTUBE_LINK), ("Spotify", SPOTIFY_LINK)):
+        match = pattern.match(raw["url"].strip())
+        if match:
+            return Music(title=raw["title"].strip(), artist=raw["artist"].strip(),
+                         service=service, code=match.group(1))
+    raise ValueError(f"music url must be a YouTube video or a Spotify track, got {raw['url']!r}")
+
+
 def _load_note(note_dir: Path) -> Note:
     meta, body = _split_front_matter(note_dir, (note_dir / "index.md").read_text(encoding="utf-8"))
     for name in REQUIRED_FIELDS:
@@ -135,6 +176,12 @@ def _load_note(note_dir: Path) -> Note:
     works_raw = meta.get("works") or []
     if not isinstance(works_raw, list):
         _fail(note_dir, "works must be a list")
+    music = None
+    if meta.get("music") is not None:
+        try:
+            music = parse_music(meta["music"])
+        except ValueError as error:
+            _fail(note_dir, str(error))
     note = Note(
         date=_parse_date(note_dir, meta["date"]),
         order=meta["order"],
@@ -144,6 +191,7 @@ def _load_note(note_dir: Path) -> Note:
         works=[_parse_work(note_dir, raw) for raw in works_raw],
         body_md=body,
         source_dir=note_dir,
+        music=music,
     )
     if normalize_space(note.excerpt) not in note.plain_text:
         _fail(note_dir, "excerpt is not a literal passage of the note's text")

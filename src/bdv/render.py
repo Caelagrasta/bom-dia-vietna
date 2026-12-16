@@ -73,6 +73,7 @@ def note_view(note: Note, cfg: SiteConfig) -> dict:
         "url": cfg.base_url + note.url_path,
         "body": Markup(markdown.markdown(note.body_md)),
         "opening": opening(note),
+        "music": note.music,
         "works": [{
             "reference": _inline_markdown(work.reference),
             "url": work.url,

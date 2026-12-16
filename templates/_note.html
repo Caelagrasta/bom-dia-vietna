@@ -1,6 +1,13 @@
     <article class="note">
       <p class="note-date">{{ note.date }}</p>
       <h1 class="note-title">{{ note.title }}</h1>
+{% if note.music %}
+      <details class="music">
+        <summary><span class="music-label">♪ PARA OUVIR ENQUANTO LÊ</span> <span class="music-name">{{ note.music.title }}, {{ note.music.artist }}</span></summary>
+        <iframe class="{{ note.music.service | lower }}" src="{{ note.music.embed_url }}" title="{{ note.music.title }}, {{ note.music.artist }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
+        <a class="music-link" href="{{ note.music.url }}" target="_blank" rel="noopener">ouvir no {{ note.music.service }}</a>
+      </details>
+{% endif %}
       <div class="note-body">
 {{ note.body }}
       </div>
