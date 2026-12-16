@@ -4,6 +4,10 @@ order: 1
 title: Tupi or not tupi
 slug: tupi-or-not-tupi
 excerpt: 'a criança foi formada e formou o vocabulário diário através do vocabulário maternal – eram as “palavras de dentro”: jabuticaba, juriti, mandioca, xará, banzo, dengo, cafuné, cafuza'
+music:
+  title: Mama África
+  artist: Chico César
+  url: https://www.youtube.com/watch?v=RhJvDu8fmsQ
 ---
 Nos idos de 1928, Oswald de Andrade assustou a burguesia paulistana com [essa frase genial](https://digital.bbm.usp.br/handle/bbm/7064) que, creio, poucos encarnaram além de Mário de Andrade e sua mais bela criação: [*Macunaíma*](https://www.companhiadasletras.com.br/livro/9788582850411/macunaima), aquele herói sem nenhum caráter, num esparramo de lembranças, linguajar e costumes, sem omitir deliciosas safadezas.
 
