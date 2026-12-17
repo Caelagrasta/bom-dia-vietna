@@ -59,8 +59,16 @@ def opening(note: Note, limit: int = 300) -> str:
     return head.rsplit(" ", 1)[0] + " [...]"
 
 
+OUTSIDE_LINK = re.compile(r'<a (?=href="https?://)')
+
+
+def _to_html(text: str) -> str:
+    """Markdown to HTML; links to other sites open in a new tab, links inside the site do not."""
+    return OUTSIDE_LINK.sub('<a target="_blank" rel="noopener" ', markdown.markdown(text))
+
+
 def _inline_markdown(text: str) -> Markup:
-    html = markdown.markdown(text)
+    html = _to_html(text)
     return Markup(re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S))
 
 
@@ -71,7 +79,7 @@ def note_view(note: Note, cfg: SiteConfig) -> dict:
         "date": notebook_date(note.date),
         "url_path": note.url_path,
         "url": cfg.base_url + note.url_path,
-        "body": Markup(markdown.markdown(note.body_md)),
+        "body": Markup(_to_html(note.body_md)),
         "opening": opening(note),
         "music": note.music,
         "works": [{
@@ -154,11 +162,11 @@ def build_site(root: Path, out_dir: Path) -> None:
 
     if has_about:
         _write(out_dir, "sobre/index.html", env.get_template("about.html").render(
-            body=Markup(markdown.markdown(about_md)), page_url=cfg.base_url + "/sobre/",
+            body=Markup(_to_html(about_md)), page_url=cfg.base_url + "/sobre/",
             page_title="Sobre o autor", here="author"))
     if has_blog:
         _write(out_dir, "sobre-este-blog/index.html", env.get_template("about.html").render(
-            body=Markup(markdown.markdown(blog_md)), page_url=cfg.base_url + "/sobre-este-blog/",
+            body=Markup(_to_html(blog_md)), page_url=cfg.base_url + "/sobre-este-blog/",
             page_title="Sobre este blog", here="blog"))
 
     write_feed(notes, cfg, out_dir)

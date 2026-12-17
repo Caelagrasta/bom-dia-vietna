@@ -534,3 +534,16 @@ def test_earlier_list_shows_only_the_short_title(tmp_path):
     assert '<a href="/2026/11/29/cultura/">Cultura</a>' in html
     assert "Provocação reflexiva nº 1" not in html.split('class="earlier"')[1]
     assert "Provocação reflexiva nº 1 - Cultura" in read(out / "2026/11/29/cultura/index.html")
+
+
+def test_links_to_other_sites_open_in_a_new_tab(tmp_path):
+    root = make_root(tmp_path, about="Veja [fora](https://exemplo.org/sobre).")
+    make_note(root / "notes", body="Uma [fonte](https://exemplo.org/a?b=1&c=2) e uma [nota](/notas/).", excerpt="Uma fonte",
+              works=[{"kind": "article", "reference": "*Obra*", "url": "https://exemplo.org/obra"}])
+    build_site(root, tmp_path / "out")
+    for page in ("index.html", "2026/12/01/nota-de-teste/index.html", "sobre/index.html"):
+        links = [a for a in Tags(read(tmp_path / "out" / page)).all("a") if a.get("href")]
+        outside = [a for a in links if a["href"].startswith("https://exemplo.org/")]
+        assert outside
+        assert all(a.get("target") == "_blank" and a.get("rel") == "noopener" for a in outside)
+        assert all("target" not in a for a in links if a["href"].startswith("/"))
