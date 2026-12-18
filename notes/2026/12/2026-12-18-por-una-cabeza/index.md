@@ -29,6 +29,6 @@ Com o que ninguém contava era a agilidade das oportunidades espalhadas indistin
 
 Estatísticas confiáveis publicadas e divulgadas pelas redes e [*reels*](https://www.instagram.com/eduardomoreirareal/reel/DhDyC9_yZd0/) nos entregam a desgraça sem maquiagem: os números de falências, inadimplência, assaltos e suicídios que atingem patamares alarmantes, e o *bookmaker* clássico sobrevive no Reino Unido, no resto da Europa e na América Latina, com facetas diversas e empresas licenciadas.
 
-Há tempos compreendi meu pai: quando se levantou para dar a volta por cima, é evidente que não recuperou o livrinho das apostas que lhes deviam, lançado ao vaso sanitário sem pompa ou circunstância, nem mesmo, na sua nova atividade, qualquer parcela ínfima daquele dinheiro de que usufruía. A penosa reviravolta, em que honrou mulher e filhos, apagou-o aos 52 anos, e ele não foi à ruína total... *por una cabeza*.
+Há tempos compreendi meu pai: quando se levantou para dar a volta por cima, é evidente que não recuperou o livrinho das apostas que lhes deviam, lançado ao vaso sanitário sem pompa ou circunstância, nem mesmo, na sua nova atividade, qualquer parcela ínfima daquele dinheiro de que usufruíra. A penosa reviravolta, em que honrou mulher e filhos, apagou-o aos 52 anos, e ele não foi à ruína total... *por una cabeza*.
 
 Hoje nossa transmissão-memória-confessional para pacientes-leitores-ouvintes diz mais na sua discreta trilha sonora, evidente e adivinhada sem esforço nem fantasia.
