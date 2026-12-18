@@ -12,7 +12,7 @@ import yaml
 from docx.oxml.ns import qn
 from docx.text.run import Run
 
-from bdv.notes import SLUG_PATTERN, WORK_KINDS, NoteError, load_notes, normalize_space, to_plain_text, parse_music
+from bdv.notes import SLUG_PATTERN, WORK_KINDS, NoteError, load_notes, normalize_space, to_plain_text, parse_music, parse_video
 
 CONTEXT = 40
 PAIRS = {"(": ")", "[": "]", "{": "}", "“": "”", "«": "»"}
@@ -131,7 +131,7 @@ def slugify(title: str) -> str:
 
 
 def _check_before_writing(root: Path, folder: Path, *, note_date, order, title, slug, body_md, excerpt,
-                          works, cover_files, music):
+                          works, cover_files, music, video=None):
     def fail(message):
         raise NoteError(f"{folder.name}: {message} (nothing was written)")
 
@@ -164,6 +164,11 @@ def _check_before_writing(root: Path, folder: Path, *, note_date, order, title, 
             parse_music(music)
         except ValueError as error:
             fail(str(error))
+    if video is not None:
+        try:
+            parse_video(video)
+        except ValueError as error:
+            fail(str(error))
     if (root / "notes").is_dir():
         for other in load_notes(root / "notes"):
             if other.date == note_date and other.order == order:
@@ -172,7 +177,7 @@ def _check_before_writing(root: Path, folder: Path, *, note_date, order, title, 
 
 def create_note(root: Path, *, note_date: date, order: int, title: str, slug: str, body_md: str,
                 excerpt: str, works: list[dict], cover_files: list[Path],
-                music: dict | None = None) -> Path:
+                music: dict | None = None, video: dict | None = None) -> Path:
     """Creates notes/YYYY/MM/YYYY-MM-DD-slug/ with index.md and the covers. An existing folder is an error."""
     root = Path(root)
     folder = root / "notes" / f"{note_date:%Y}" / f"{note_date:%m}" / f"{note_date.isoformat()}-{slug}"
@@ -180,12 +185,14 @@ def create_note(root: Path, *, note_date: date, order: int, title: str, slug: st
         raise FileExistsError(f"note folder already exists, refusing to touch it: {folder}")
     _check_before_writing(root, folder, note_date=note_date, order=order, title=title, slug=slug,
                           body_md=body_md, excerpt=excerpt, works=works, cover_files=cover_files,
-                          music=music)
+                          music=music, video=video)
 
     folder.mkdir(parents=True)
     meta = {"date": note_date, "order": order, "title": title.strip(), "slug": slug, "excerpt": excerpt.strip()}
     if music:
         meta["music"] = music
+    if video:
+        meta["video"] = video
     if works:
         meta["works"] = works
     header = yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=1000)

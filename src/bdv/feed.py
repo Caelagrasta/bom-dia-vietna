@@ -25,6 +25,10 @@ def _item_html(view: dict, cfg: SiteConfig) -> str:
         music = view["music"]
         parts.insert(0, f'<p>PARA OUVIR ENQUANTO LÊ: <a href="{escape(music.url)}">'
                         f'{escape(music.title)}, {escape(music.artist)}</a></p>')
+    if view["video"]:
+        video = view["video"]
+        parts.append(f'<p>PARA ASSISTIR: <a href="{escape(video.url)}">'
+                     f'{escape(video.title)}, {escape(video.credit)}</a></p>')
     for work in view["works"]:
         line = f"OBRA LIDA: {work['reference']}"
         if work["url"]:

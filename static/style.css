@@ -170,6 +170,14 @@ a {
   margin-top: .4rem;
 }
 
+/* the video after the text: closed, it loads nothing from YouTube */
+.video {
+  margin: 1.8rem 0 0;
+}
+.video iframe.youtube {
+  max-width: 100%;
+}
+
 /* the work the note read */
 .work {
   display: flex;

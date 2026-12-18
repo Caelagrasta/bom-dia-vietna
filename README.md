@@ -44,6 +44,10 @@ Rodam nesta pasta, com `.venv\Scripts\python -m bdv <comando>`:
 
 O campo opcional `music` do `index.md` (`title`, `artist`, `url` de um vídeo do YouTube ou de uma faixa do Spotify) põe um tocador entre o título e o texto. Ele vem fechado e só carrega conteúdo do serviço de música quando o leitor o abre. O site continua sem script próprio.
 
+## Vídeo depois do texto
+
+O campo opcional `video` do `index.md` (`title`, `credit` e `url` de um vídeo do YouTube) põe, depois do texto do autor, um bloco "PARA ASSISTIR" com o tocador. Como o da música, ele vem fechado e só carrega o YouTube quando o leitor o abre. O vídeo nunca entra no corpo da nota, que continua só com as palavras do autor.
+
 ## Corrigir uma nota já publicada
 
 A correção é manual, de propósito: nenhum comando reescreve uma nota.

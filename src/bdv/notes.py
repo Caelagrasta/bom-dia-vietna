@@ -57,6 +57,22 @@ class Music:
 
 
 @dataclass(frozen=True)
+class Video:
+    """A YouTube video shown after the text. Only the code of the video is kept, never the tracking in the pasted link."""
+    title: str
+    credit: str
+    code: str
+
+    @property
+    def url(self) -> str:
+        return f"https://www.youtube.com/watch?v={self.code}"
+
+    @property
+    def embed_url(self) -> str:
+        return f"https://www.youtube-nocookie.com/embed/{self.code}"
+
+
+@dataclass(frozen=True)
 class Note:
     date: date
     order: int
@@ -67,6 +83,7 @@ class Note:
     body_md: str
     source_dir: Path = field(compare=False)
     music: Music | None = None
+    video: Video | None = None
 
     @property
     def url_path(self) -> str:
@@ -163,6 +180,19 @@ def parse_music(raw) -> Music:
     raise ValueError(f"music url must be a YouTube video or a Spotify track, got {raw['url']!r}")
 
 
+def parse_video(raw) -> Video:
+    """Raises ValueError, with the reason, if the video is malformed."""
+    if not isinstance(raw, dict):
+        raise ValueError("video must be a mapping")
+    for name in ("title", "credit", "url"):
+        if not isinstance(raw.get(name), str) or not raw[name].strip():
+            raise ValueError(f"video is missing its {name}")
+    match = YOUTUBE_LINK.match(raw["url"].strip())
+    if not match:
+        raise ValueError(f"video url must be a YouTube video, got {raw['url']!r}")
+    return Video(title=raw["title"].strip(), credit=raw["credit"].strip(), code=match.group(1))
+
+
 def _load_note(note_dir: Path) -> Note:
     meta, body = _split_front_matter(note_dir, (note_dir / "index.md").read_text(encoding="utf-8"))
     for name in REQUIRED_FIELDS:
@@ -182,6 +212,12 @@ def _load_note(note_dir: Path) -> Note:
             music = parse_music(meta["music"])
         except ValueError as error:
             _fail(note_dir, str(error))
+    video = None
+    if meta.get("video") is not None:
+        try:
+            video = parse_video(meta["video"])
+        except ValueError as error:
+            _fail(note_dir, str(error))
     note = Note(
         date=_parse_date(note_dir, meta["date"]),
         order=meta["order"],
@@ -192,6 +228,7 @@ def _load_note(note_dir: Path) -> Note:
         body_md=body,
         source_dir=note_dir,
         music=music,
+        video=video,
     )
     if normalize_space(note.excerpt) not in note.plain_text:
         _fail(note_dir, "excerpt is not a literal passage of the note's text")

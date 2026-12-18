@@ -11,6 +11,13 @@
       <div class="note-body">
 {{ note.body }}
       </div>
+{% if note.video %}
+      <details class="music video">
+        <summary><span class="music-label">▶ PARA ASSISTIR</span> <span class="music-name">{{ note.video.title }}, {{ note.video.credit }}</span></summary>
+        <iframe class="youtube" src="{{ note.video.embed_url }}" title="{{ note.video.title }}, {{ note.video.credit }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <a class="music-link" href="{{ note.video.url }}" target="_blank" rel="noopener">assistir no YouTube</a>
+      </details>
+{% endif %}
 {% for work in note.works %}
       <aside class="work">
 {% if work.cover %}

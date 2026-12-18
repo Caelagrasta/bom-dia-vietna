@@ -82,6 +82,7 @@ def note_view(note: Note, cfg: SiteConfig) -> dict:
         "body": Markup(_to_html(note.body_md)),
         "opening": opening(note),
         "music": note.music,
+        "video": note.video,
         "works": [{
             "reference": _inline_markdown(work.reference),
             "url": work.url,
