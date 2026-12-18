@@ -21,7 +21,7 @@ Eu ia pelos caminhos, inseguro, como se esperasse alguma humilhação ou ser pro
 
 Lá pelos anos 50, houve o tumulto. Os amigos sumiram, mudamos de bairro e vi a mãe de meu pai e minha mãe num corre-corre e em conversas de que crianças não participavam nem piavam. Elas fecharam negócio e gostei da casa nova, ainda que a vida fosse ficando cada vez mais difícil para mim. A televisão, com a canção e a imagem do indiozinho da Tupi abrindo as transmissões, era realidade distante, que eu ouvia da rua enquanto tentava chamar o filho do vizinho – o dono da TV –, que muito raramente me convidava para ir assistir àquele rádio feito de desenhos animados; logo, porém, a família pedia licença para jantar, e eu voltava para a rua, para continuar ouvindo as distantes musiquinhas e risadas.
 
-<div class="photos" style="grid-template-columns: minmax(0, 300px); justify-content: center">
+<div class="photos" style="grid-template-columns: minmax(0, 300px); justify-content: center; margin-bottom: 1.6rem">
 <img src="/2026/12/18/por-una-cabeza/tupi-imagem-de-teste.jpg" width="300" height="250" alt="Imagem de teste da TV Tupi, em preto e branco: no círculo central, o indiozinho com cocar e antenas de televisão, cercado de linhas e círculos de ajuste.">
 </div>
 
