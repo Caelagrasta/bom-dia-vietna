@@ -10,7 +10,7 @@ music:
   url: https://www.youtube.com/watch?v=maFiB8nzCXk
 video:
   title: 'Bets nunca mais: Brasil contra as bets'
-  credit: Galãs Feios (Consórcio de Canais Democráticos)
+  credit: Consórcio de Canais Democráticos
   url: https://www.youtube.com/watch?v=JohW-DtuHeY
 ---
 Durante muito tempo, ouvir esse estribilho causou-me emoção, e aos poucos isso foi se transformando em desgosto: o de viver um tempo que não era o meu. Da doce lembrança de ver meus pais dançando na sala, ao embalo da voz de Gardel e do maldito chiado do disco de 78 rpm, impôs-se a tristeza e a vontade de apagar o passado.
