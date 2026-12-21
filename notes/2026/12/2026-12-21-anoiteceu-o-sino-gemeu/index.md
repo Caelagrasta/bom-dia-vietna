@@ -25,4 +25,4 @@ Seu final de vida, depois de tentar o suicídio três vezes, por dívidas e na l
 
 Esperança o brasileiro logo recupera, enquanto aguarda a chegada do Carnaval decorando letra e passos de um samba-enredo na mesma chuva, que lava sua alma e lágrimas e, os mais velhos, se perguntam: ¿Até agosto?
 
-A rádio impressa ¡Bom dia, Vietnã! entra em recesso amanhã e voltará no dia 7 de janeiro de 2027. Cartas à redação. Boas festas!
+<p style="margin: 2rem 0 0; padding: .9rem 1rem; border: 1px dashed var(--rule); text-align: center; font-size: .9em; -webkit-hyphens: none; hyphens: none">A rádio impressa ¡Bom dia, Vietnã! entra em recesso amanhã e voltará no dia 7 de janeiro de 2027. Cartas à redação. Boas festas!</p>
